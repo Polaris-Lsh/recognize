@@ -55,6 +55,7 @@ IMU、OLED、备用件均为可选，不进入关键路径。已有检测器/追
 - `experiments/world_lock_synthetic.py`：已完成 240 帧合成对照；数据与图在 `artifacts/`。
 - `experiments/head_motion.py`、`ego_motion_demo.py`：无硬件对照。
 - 下一步接真实相机检测与单轴云台，不先加预测/学习。
+- 真实闭环的标定、检测、运行时、遮挡与数据路线见 `docs/技术路线.md`；范围选择待书豪确认。
 
 ## 4. 硬件最小方案
 

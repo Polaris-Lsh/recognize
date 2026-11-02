@@ -100,6 +100,7 @@ experiments/            头动、Ego、世界锁定合成对照
 run_ego.py             当前唯一实时入口
 FUTURE.md              痛点 → 后续能力 → RSI 回路
 docs/研究日志.md         RQ、方法、结果、不能证明什么
+docs/技术路线.md         真实闭环：标定 → 检测 → 运行时 → 遮挡 → 数据
 docs/模型分工.md          DeepSeek / Claude / Kimi 的任务路由
 docs/协作工作流.md        三模型任务卡、交接与前端流水线
 docs/报告与展示.md      11/12 报告叙事与答辩
