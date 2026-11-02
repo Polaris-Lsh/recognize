@@ -28,7 +28,8 @@ Base commit: <sha>
 ## 测试/检查命令
 
 ```bash
-PYTHONPATH=. .venv/Scripts/python.exe -B -m unittest discover -s tests -t . -v
+CLAIRE_PY=D:/Dev/maybe-useful/recognition/.venv/Scripts/python.exe
+PYTHONPATH=. "$CLAIRE_PY" -B -m unittest discover -s tests -t . -v
 ```
 
 ## 交接

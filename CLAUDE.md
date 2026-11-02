@@ -25,10 +25,13 @@
 
 ## 常用命令
 
+worktree 里没有自己的 `.venv`，统一用主仓库的解释器：
+
 ```bash
-PYTHONPATH=. .venv/Scripts/python.exe -B -m unittest discover -s tests -t . -v
-PYTHONPATH=. .venv/Scripts/python.exe -B -m experiments.world_lock_synthetic
-PYTHONPATH=. .venv/Scripts/python.exe -B -m experiments.pose_error_synthetic
+CLAIRE_PY=D:/Dev/maybe-useful/recognition/.venv/Scripts/python.exe
+PYTHONPATH=. "$CLAIRE_PY" -B -m unittest discover -s tests -t . -v
+PYTHONPATH=. "$CLAIRE_PY" -B -m experiments.world_lock_synthetic
+PYTHONPATH=. "$CLAIRE_PY" -B -m experiments.pose_error_synthetic
 ```
 
 ## 文件边界

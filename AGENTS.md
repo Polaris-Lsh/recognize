@@ -11,7 +11,12 @@
 3. `git diff <base>..<sha>`
 4. 测试命令与结果、`docs/handoffs/<id>.md`
 
-不要要求整个仓库；只审查与任务相关的文件和接口。
+不要要求整个仓库；只审查与任务相关的文件和接口。worktree 里没有 `.venv`，测试统一用主仓库解释器：
+
+```bash
+CLAIRE_PY=D:/Dev/maybe-useful/recognition/.venv/Scripts/python.exe
+PYTHONPATH=. "$CLAIRE_PY" -B -m unittest discover -s tests -t . -v
+```
 
 ## 审查重点
 
