@@ -15,14 +15,16 @@ Depends on: E0 标定完成
 相机帧 + 最近头部 Pan 角
   → 单目标观测
   → WorldLock（hold）
+  → MotionAttributor（SELF / OBJECT / MIXED / OCCLUDED）
   → world ring / pixel ghost / 遮挡虚影
   → 会话记录
 ```
 
-现场可切换 `world lock / pixel lock`，并记录两类误差。
+现场可切换 `world lock / pixel lock`，并记录两类误差；屏幕明确显示“自身运动”还是“物体运动”。
 
 ## 不在范围内
 
+- 不做纯视觉自运动估计（自身运动来自舵机状态）；
 - 不做运动预测、手部、多目标、在线学习；
 - 不做自然物体通用检测（先用高对比目标）；
 - 不设验收阈值；只报告误差和失败样本。
@@ -37,10 +39,11 @@ Depends on: E0 标定完成
 ## 交付
 
 - `claire/observation.py`：颜色/对比度单目标检测；
+- `claire/attribution.py`：SELF / OBJECT / MIXED / OCCLUDED 规则归因；
 - `run_world_lock.py`：实时入口，键位 `w/p` 切换、`r` 重置、`q` 退出；
-- world ring / pixel ghost / 遮挡虚影叠加；
-- 每帧记录：时间、pan、观测、世界角、置信度、不确定性、是否遮挡；
-- 单元测试：检测器、运行时状态机/投影/键位切换；
+- world ring / pixel ghost / 遮挡虚影 / 归因标签；
+- 每帧记录：时间、pan、观测、世界角、置信度、不确定性、归因、是否遮挡；
+- 单元测试：检测器、归因规则、运行时状态机/投影/键位切换；
 - `docs/research/E1-world-lock.md`：真实数据与失败记录。
 
 ## 约束
