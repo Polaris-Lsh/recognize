@@ -1,0 +1,87 @@
+# .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# 配置和密钥
+config/secrets.yaml
+*.key
+*.pem
+
+# 日志
+logs/
+*.log
+
+# 数据
+data/
+datasets/
+recordings/
+artifacts/sessions/
+*.mp4
+*.avi
+*.wav
+*.mp3
+
+# 本地协作/记忆
+.workbuddy/
+
+# 前端原型依赖
+prototypes/**/node_modules/
+
+# 模型
+models/
+weights/
+*.pt
+*.pth
+*.onnx
+*.tflite
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 系统
+.DS_Store
+Thumbs.db
+*.bak
+
+# 临时文件
+temp/
+tmp/
+*.tmp
+
+# 测试
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Arduino/固件编译产物
+firmware/**/*.hex
+firmware/**/*.bin
+firmware/**/*.elf

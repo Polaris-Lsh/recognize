@@ -1,0 +1,4 @@
+# Current real-time cognitive-loop dependencies (Python 3.12)
+numpy>=2.0,<3
+opencv-python>=4.10,<6
+pyserial>=3.5,<4
