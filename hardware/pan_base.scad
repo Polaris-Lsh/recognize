@@ -30,8 +30,9 @@ part = "both";
 servo_body_x = 23.0;
 servo_body_y = 12.4;
 servo_body_z = 22.5;
-servo_tab_hole_x = 28.0;   // center-to-center of the two tab holes
-servo_tab_hole_d = 2.2;
+servo_tab_hole_x = 28.0;   // nominal center-to-center; slot below tolerates 16-40 mm
+servo_tab_hole_d = 2.3;
+servo_tab_slot_length = 12.0;
 
 // Base
 plate_x = 80;
@@ -71,10 +72,11 @@ module pan_base() {
     translate([0, 0, leg_h + plate_t / 2])
         cube([servo_body_x + 1.0, servo_body_y + 1.0, plate_t + 2], center = true);
 
-    // Two M2 clearance holes for the servo tabs
+    // Slotted M2 clearance for unknown servo tab spacing.
+    // Nominal 28 mm spacing; slot accepts roughly 16-40 mm center distance.
     for (sx = [-1, 1])
         translate([sx * servo_tab_hole_x / 2, 0, leg_h + plate_t / 2])
-            cylinder(d = servo_tab_hole_d, h = plate_t + 2, center = true);
+            cube([servo_tab_slot_length, servo_tab_hole_d, plate_t + 2], center = true);
 
     // Four base mounting holes (optional desk screws / rubber feet)
     for (sx = [-1, 1], sy = [-1, 1])

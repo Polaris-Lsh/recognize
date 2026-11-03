@@ -1,5 +1,9 @@
 /*
-Claire camera adapter: 19x19 bracket -> 32x32 UVC board.
+Claire camera adapter: 32x32 UVC board -> pan horn plate.
+
+Confirmed board (2026-11-03): 32x32 mm outline, four corner holes at
+28x28 mm center spacing, two center holes at 18 mm, 2.5 mm holes with
+5 mm counterbores. M2 screws fit the 2.3 mm adapter holes; use washers.
 
 Print: PLA/PETG, 3 perimeters, 30-40% infill, 0.2 mm layers.
 Measure first, then adjust variables if your board/bracket differs.
@@ -7,9 +11,7 @@ Measure first, then adjust variables if your board/bracket differs.
 Mounting:
 - 4x M2 nylon standoffs (female-female) between board and plate.
 - M2x6 screws through the board, standoffs, and plate; nylon washers.
-- Attach plate to the 19x19 bracket using two M2 screws through the
-  horizontal or vertical slots, or two small zip ties.
-- Keep the lens center close to the tilt axis; add a small counterweight
+- Keep the lens center close to the pan axis; add a small counterweight
   behind the camera if the head droops.
 */
 $fn = 64;

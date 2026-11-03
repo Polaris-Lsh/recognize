@@ -33,6 +33,8 @@ Depends on: E0 标定完成
 
 - E0 的 `pan_calibration.json`（零位、pan 增益、FOV/主点）；
 - 相机 UVC 与 ESP32 串口；
+- 目标：绿色哑光四面体；照片估计 HSV 起点 `H 58–85, S≥66, V≥67`，运行时用更宽的 `[50,70,50]–[90,255,255]` 再按现场调；
+- 相机：32×32mm 板，四角孔 28×28mm，中央孔 18mm，约 40g；
 - `claire/world_lock.py`、`claire/geometry.py`、`claire/recording.py`；
 - `docs/技术路线.md`。
 
