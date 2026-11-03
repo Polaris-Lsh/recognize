@@ -35,7 +35,9 @@ Depends on: 无（内置摄像头可先跑手指；外接相机 11/5 到）
   `D:/Dev/maybe-useful/recognition/models/hand_landmarker.task`
   下载：
   `https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task`
-- 标定垫：`hardware/calibration_mat_A3.svg`（A3 横向，100% 打印）。
+- 无标定垫。相机/头固定在同一底座；桌面就在固定高度，换桌子只要底座放平。
+- 底座几何：相机高度、俯仰、Pan 零位（一次测量，存 `mount.json`）。
+- 可选自然自标定：同一手指点在多个 Pan 角下的多视角，拟合平面/指认偏差，不用标记物。
 - 现有相机/舵机/固件；外接相机 11/5 到，内置摄像头先跑手指。
 - `claire/geometry.py`、`claire/world_lock.py`、`devices/head_client.py`。
 
@@ -47,23 +49,23 @@ Depends on: 无（内置摄像头可先跑手指；外接相机 11/5 到）
   - MCP(5)→tip(8) 方向；
   - 低置信度/边缘/多人处理。
 - `claire/table.py`
-  - 桌面平面/单应标定（四角点击或标定垫角点）；
-  - 像素射线 ↔ 桌面坐标；
-  - `PointingCalibrator`：3–5 个已知网格点，拟合 raw→table 校正。
+  - `MountModel`：从底座几何/一次测量得到相机高度、俯仰、Pan 零位；
+  - 桌面平面固定于底座；换桌子不重标；
+  - 可选 `PointingCorrector`：同一手指点多 Pan 角自标定，不用标记物。
 - `claire/there.py`
   - `ThereMemory`：世界点 (x,y)、不确定性、最后观测时间；
   - 当前 Pan 姿态投影；
   - 遮挡/丢失时保留世界点，标 `UNCERTAIN`；
   - 不包含物体类别。
 - `run_there.py`
-  - 相机/头部/手指/桌面标定/“那里”叠加；
-  - 键位：`c` 标定、`r` 重置、`q` 退出；
+  - 相机/头部/手指/底座几何/“那里”叠加；
+  - 键位：`m` 记录底座几何、`c` 可选自标定、`r` 重置、`q` 退出；
   - 记录 JSONL：时间、pan、指尖、桌面点、误差、状态。
 - 单元测试：
   - 指认方向/手势判定（合成关键点）；
-  - 射线-平面/单应投影；
+  - 底座平面/射线-平面/姿态投影；
   - ThereMemory 投影/遮挡；
-  - 标定校正。
+  - 可选自标定。
 - `docs/research/T1-there.md`：真实数据、失败样本、教室注意事项。
 
 ## 约束
