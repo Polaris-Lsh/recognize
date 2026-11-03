@@ -85,3 +85,4 @@ htmlcov/
 firmware/**/*.hex
 firmware/**/*.bin
 firmware/**/*.elf
+artifacts/hand_probe.png

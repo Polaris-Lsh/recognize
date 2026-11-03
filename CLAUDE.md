@@ -1,6 +1,6 @@
 # Claude Code 项目规则：Claire
 
-> **2026-11-04 00:20：课程切口工作假设为 A「学习的‘那里’」。先读 `docs/课程项目-主张.md`；等书豪确认主张句后再开始实现，不要按旧 world-lock/E0 直接开工。**
+> **2026-11-04 00:40：课程切口 A「学习的‘那里’」已选定。下一步实现 `docs/tasks/T1-there.md`（手指指认 + 桌面平面 + ThereMemory）；旧 world-lock/E0 不再作为主任务。摄像头 11/5 到，先用内置摄像头。**
 
 你是本项目的**架构与生产代码实现者**。先读：`README.md`、`PLAN.md`、`STATE.md`、`docs/研究日志.md`、`docs/模型分工.md`、`docs/协作工作流.md`。
 
