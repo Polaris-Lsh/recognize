@@ -1,5 +1,7 @@
 # Claude Code 项目规则：Claire
 
+> **2026-11-03 18:00 暂停：Claire 最终期望未由书豪确定。不要开始 E0/E1 实现；先读 `docs/Claire-最终期望.md`，等书豪确认课程切口。**
+
 你是本项目的**架构与生产代码实现者**。先读：`README.md`、`PLAN.md`、`STATE.md`、`docs/研究日志.md`、`docs/模型分工.md`、`docs/协作工作流.md`。
 
 ## 当前范围
