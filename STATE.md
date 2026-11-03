@@ -24,11 +24,12 @@
 - `experiments/ego_motion_demo.py`：合成 Ego 高亮对照，已生成 `artifacts/ego_motion_demo.mp4`。
 - `firmware/claire_head/claire_head.ino`：最小头部固件（支持两轴，本期只接 Pan）；处理目标角、限位、平滑运动和时间戳状态。
 - `devices/head_client.py`：PC 串口协议与状态解析。
-- `FUTURE.md`：P1–P10 痛点、数据字段、RSI 迭代回路。
+- `FUTURE.md`：P1–P10 痛点、数据字段、Stark 长线路线（RSI 不在本课程）。
 - `docs/报告与展示.md`：60 秒脚本、论文锚点、项目路径、资金用途、预期提问。
 - `hardware/pan_base.scad` / `pan_base_print.stl` / `pan_horn.stl` / `camera_adapter.stl`：3D 打印单轴 Pan 云台与 32×32 相机转接板；已用 OpenSCAD 导出，STL 水密，底座已翻面免支撑。
 - **世界锁定合成实验**：240 帧、0.8px 噪声、pan ±28°；全部帧 world 0.165° / pixel 2.030°，遮挡段 world 0.040° / pixel 12.142°。数据在 `artifacts/world_lock_synthetic.csv`，说明见 `docs/研究日志.md`。
 - **姿态误差可观测性实验**：恒定 2° 姿态偏差时，可见段叠加误差仍为 0.00px，但世界角误差 2.00°；100ms 延迟遮挡段叠加 2.62px。结论：叠加贴合不能证明世界坐标正确，标定必须有独立参照。
+- **课程方向**：从“世界锁定 demo”转为具身对象恒存实验（EOPA），双策略对照 + 自运动/物体运动/遮挡条件；RSI 归 Stark 长线，本课程不做。设计见 `docs/认知实验设计.md`。
 - 工作区已归档清理：旧外壳/预测/手部/多目标/旧固件移出到 `D:/Dev/maybe-useful/_archive/recognition-legacy-2026-11-02/`；当前只保留世界锁定链路。
 - 32 项单元测试全部通过。
 - Python 3.12 `.venv` 已建立，NumPy 2.5.4 / OpenCV 5.0.0 / pyserial 3.5。

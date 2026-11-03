@@ -13,7 +13,7 @@ Claire 不把检测框钉在像素上。她用头部姿态把观测转换到世�
 - `claire/ego_motion.py`：自身运动补偿与残差运动高亮；头动不高亮，环境运动才高亮。
 - `claire/belief.py`：带时间戳的对象信念；本期只用 `hold`。
 - `claire/visualization.py`：单画面信念叠加，为 AR 语义层预留。
-- `claire/recording.py`：会话数据 JSONL 记录，支持回放与后续 RSI 迭代。
+- `claire/recording.py`：会话数据 JSONL 记录，支持回放、失败分析与后续 Stark 长线。
 - `run_ego.py`：当前唯一实时入口；Ego 高亮，可接 ESP32 头部串口。
 - `firmware/claire_head/`：最小头部固件（支持两轴，本期只接 Pan），P,pan,tilt / S,ms,... 协议。
 - `hardware/`：3D 打印单轴 Pan 云台、转盘、32×32 相机转接板（STL + SCAD）。
@@ -98,11 +98,12 @@ firmware/claire_head/  最小两轴头固件
 hardware/              3D 打印单轴 Pan 云台与相机转接板（STL + SCAD）
 experiments/            头动、Ego、世界锁定合成对照
 run_ego.py             当前唯一实时入口
-FUTURE.md              痛点 → 后续能力 → RSI 回路
+FUTURE.md              痛点 → 后续能力 → Stark 长线（RSI 不在本课程）
 docs/研究日志.md         RQ、方法、结果、不能证明什么
 docs/技术路线.md         真实闭环：标定 → 检测 → 运行时 → 遮挡 → 数据
+docs/认知实验设计.md     具身对象恒存 EOPA：假设、条件、测量
 docs/最终效果.md         现场效果、四态归因与书豪要做的事
-docs/项目叙事.md         从完整体 Claire 收敛到小脑反射与 RSI
+docs/项目叙事.md         从完整体 Claire 收敛到小脑反射与认知实验
 docs/相关工作与创新.md    论文/产品对照与可选的创新层级
 docs/模型分工.md          DeepSeek / Claude / Kimi 的任务路由
 docs/协作工作流.md        三模型任务卡、交接与前端流水线
@@ -116,7 +117,7 @@ Claire-采购清单.md      最小硬件清单、采购与装配
 
 ## 后续与报告
 
-- [FUTURE.md](FUTURE.md)：每个后续功能对应的失败证据、数据字段与 RSI 迭代规则。
+- [FUTURE.md](FUTURE.md)：每个后续功能对应的失败证据与 Stark 长线路线（RSI 不在本课程）。
 - [docs/报告与展示.md](docs/报告与展示.md)：60 秒脚本、论文锚点、项目路径、资金用途与预期提问。
 
 `organ.py`、`body_webcam.py`、`core/`、旧固件和旧采购清单属于历史探索，不在当前交付链路上。
