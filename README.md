@@ -101,9 +101,10 @@ run_ego.py             当前唯一实时入口
 FUTURE.md              痛点 → 后续能力 → Stark 长线（RSI 不在本课程）
 docs/研究日志.md         RQ、方法、结果、不能证明什么
 docs/技术路线.md         真实闭环：标定 → 检测 → 运行时 → 遮挡 → 数据
+docs/视觉系统路线.md      Claire 的视觉分层与课程切口候选
 docs/认知实验设计.md     具身对象恒存 EOPA：假设、条件、测量
 docs/最终效果.md         现场效果、四态归因与书豪要做的事
-docs/项目叙事.md         从完整体 Claire 收敛到小脑反射与认知实验
+docs/项目叙事.md         从完整体 Claire 到她的第一种感官
 docs/相关工作与创新.md    论文/产品对照与可选的创新层级
 docs/模型分工.md          DeepSeek / Claude / Kimi 的任务路由
 docs/协作工作流.md        三模型任务卡、交接与前端流水线
