@@ -44,7 +44,6 @@ Depends on: E0 标定完成
 - `claire/attribution.py`：SELF / OBJECT / MIXED / OCCLUDED 规则归因；
 - `run_world_lock.py`：实时入口，键位 `w/p` 切换、`r` 重置、`q` 退出；
 - world ring / pixel ghost / 遮挡虚影 / 归因标签；
-- （stretch，基线稳定后）`PROBING`：低置信度时执行一次已知小幅转头，比较静止世界预期与实际位移；仍不确定输出 `UNKNOWN`；
 - 每帧记录：时间、pan、观测、世界角、置信度、不确定性、归因、是否遮挡；
 - 单元测试：检测器、归因规则、运行时状态机/投影/键位切换；
 - `docs/research/E1-world-lock.md`：真实数据与失败记录。
