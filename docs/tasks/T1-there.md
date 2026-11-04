@@ -1,9 +1,12 @@
-# Task T1：手指指认的“那里”
+# Task T1：手指指认的“那里”（暂停，候选 v1）
+
+> **2026-11-04：书豪认为“那里”作为第一切口太社会化。T1 暂停，不按本任务开工。**
+> 当前候选见 `docs/第一触发-实验设计.md`：先学“哪些变化是我造成的”，再谈“那里”。
 
 Owner: Claude（实现）
 Planner / Integrator: DeepSeek
 Reviewer: GPT / Codex
-Stage: implement
+Stage: paused
 Branch: impl/t1-there
 Depends on: 无（内置摄像头可先跑手指；外接相机 11/5 到）
 
