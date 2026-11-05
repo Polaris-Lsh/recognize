@@ -32,7 +32,7 @@
 - `hardware/pan_base.scad` / `pan_base_print.stl` / `pan_horn.stl` / `camera_adapter.stl`：3D 打印单轴 Pan 云台与 32×32 相机转接板；已用 OpenSCAD 导出，STL 水密，底座已翻面免支撑。
 - **世界锁定合成实验**：240 帧、0.8px 噪声、pan ±28°；全部帧 world 0.165° / pixel 2.030°，遮挡段 world 0.040° / pixel 12.142°。数据在 `artifacts/world_lock_synthetic.csv`，说明见 `docs/研究日志.md`。
 - **姿态误差可观测性实验**：恒定 2° 姿态偏差时，可见段叠加误差仍为 0.00px，但世界角误差 2.00°；100ms 延迟遮挡段叠加 2.62px。结论：叠加贴合不能证明世界坐标正确，标定必须有独立参照。
-- **硬件/环境（2026-11-05）**：ESP32 COM4（CH343）、MF200 摄像头 index 1（1080p）、内置摄像头 index 0（720p）；PyTorch 2.11+cu128 可用（RTX 5070 8GB），timm 1.0.31/scikit-learn 1.9.1 已装。固件尚未回状态，需烧录/检查；pybullet fallback 因缺 MSVC 构建工具未装，仿真不是主线。
+- **硬件/环境（2026-11-05）**：ESP32 COM4（CH343）、MF200 摄像头 index 1（1080p）、内置摄像头 index 0（720p）；Arduino IDE 2.3.10 便携版在 `D:/Apps/Arduino IDE`；ESP32 核心 3.3.10-cn + ESP32Servo 3.2.1 已装；固件已上传，`?` 回 `S,...` 正常。PyTorch 2.11+cu128 可用（RTX 5070 8GB），timm 1.0.31/scikit-learn 1.9.1 已装。pybullet fallback 因缺 MSVC 构建工具未装。
 - 工作区已归档清理：旧外壳/预测/手部/多目标/旧固件移出到 `D:/Dev/maybe-useful/_archive/recognition-legacy-2026-11-02/`；当前只保留世界锁定链路。
 - 32 项单元测试全部通过。
 - Python 3.12 `.venv` 已建立，NumPy 2.5.4 / OpenCV 5.0.0 / pyserial 3.5。
