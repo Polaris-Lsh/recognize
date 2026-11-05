@@ -1,6 +1,6 @@
 # Claude Code 项目规则：Claire
 
-> **2026-11-04 01:45：课程切口候选 v2「第一触发」：先学“哪些变化是我造成的”，再谈“那里”。T1 手指指认暂停；先读 `docs/第一触发-实验设计.md`，等书豪确认后再实现。**
+> **2026-11-05 11:30：报告 11/10；主线改为真实硬件闭环（相机+两轴 MG90S+ESP32）。T1/T3 暂停，下一步实现 `docs/tasks/T4-hardware-first-trigger.md`；仿真只做 fallback。**
 
 你是本项目的**架构与生产代码实现者**。先读：`README.md`、`PLAN.md`、`STATE.md`、`docs/研究日志.md`、`docs/模型分工.md`、`docs/协作工作流.md`。
 
