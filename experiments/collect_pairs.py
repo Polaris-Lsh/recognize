@@ -41,8 +41,11 @@ def wait_for_pose(head: HeadClient, pan: float, tilt: float, timeout: float = 3.
     raise RuntimeError(f"pose not reached: target=({pan:.1f},{tilt:.1f}) last={last}")
 
 
-def make_poses(count: int) -> list[tuple[float, float]]:
-    grid = [(p, t) for p in PAN_VALUES for t in TILT_VALUES]
+def make_poses(count: int, pan_only: bool = False) -> list[tuple[float, float]]:
+    if pan_only:
+        grid = [(p, 0.0) for p in PAN_VALUES]
+    else:
+        grid = [(p, t) for p in PAN_VALUES for t in TILT_VALUES]
     poses: list[tuple[float, float]] = [(0.0, 0.0)]
     rng = random.Random(7)
     while len(poses) < count:
@@ -59,6 +62,7 @@ def main() -> None:
     parser.add_argument("--camera", type=int, default=1)
     parser.add_argument("--pairs", type=int, default=50)
     parser.add_argument("--settle", type=float, default=0.5)
+    parser.add_argument("--pan-only", action="store_true", help="keep tilt at 0; pan-only pilot")
     parser.add_argument("--out", default=str(ROOT / "data" / "hardware"))
     args = parser.parse_args()
 
@@ -77,7 +81,7 @@ def main() -> None:
     for _ in range(15):
         cap.read()
 
-    poses = make_poses(args.pairs + 1)
+    poses = make_poses(args.pairs + 1, pan_only=args.pan_only)
     rows: list[dict] = []
 
     with HeadClient(args.port) as head:
