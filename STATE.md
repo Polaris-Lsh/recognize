@@ -19,15 +19,16 @@
 
 ## 数据状态
 
-- 正式测试集：**未采**。
-- 正式训练集：**未采**。
+- 夜间正式训练集：**10,010 帧 / 125 chunk**（wardrobe，01:00–06:00，单地点/单时段）。
+- 正式测试集/多地点/多时段：**未采**。
 - `smoke_01` 已跑：机械/串口/角度通过，但画面有人员、亮度波动、grid 步长 40°，**不可用于正式数据**；`smoke_02` 因 MF200 读帧失败未采到数据；根因是 **Windows Camera App 独占摄像头**，关闭后 MSMF/ANY/DSHOW 均恢复。`smoke_03` 10 步通过（小步、wall_time/hour 正常），但画面里有人，只能验收、不能当正式数据。
 - 方案已改为**自然多场景 + 留出场景**：不等同于“清场静态桌面”；下一步直接在当前真实环境重跑 10 步 smoke，不清场，但记录 scene_id/光照/机位。
 - 目标：3 个训练场景（dorm_desk / dorm_corner / classroom_or_corridor）+ 1 个留出场景 200 步；同场景留 100 步。
 
 ## 未完成
 
-- `T5`：多场景训练、True/None/Shuffle、线性探针、图/表（见 `docs/tasks/T5-predictor-eval.md`）。
+- 夜间 pilot 已完成 1 seed：A 成立（True 比 None 低 38.7%，Shuffle 更差）；B 不支持（True probe 不优于 None）。
+- `T5` 正式版：多场景、3 seeds、time-aware/time-blind、跨场景/跨时段。
 - C 外部运动残差：需要 `events.csv` 手动事件段。
 - 主动探索：覆盖驱动采集可跑；误差驱动未实现。
 - 90 秒备用视频：未录。
