@@ -28,12 +28,15 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--hours", type=float, default=3.0)
     parser.add_argument("--chunk-steps", type=int, default=300)
-    parser.add_argument("--strategy", choices=["random", "coverage", "grid"], default="coverage")
+    parser.add_argument("--strategy", choices=["random", "coverage", "grid"], default="random")
     parser.add_argument("--scene", default="desk_a")
+    parser.add_argument("--place", default="")
+    parser.add_argument("--note", default="")
     parser.add_argument("--port", default="COM4")
     parser.add_argument("--camera", type=int, default=1)
     parser.add_argument("--backend", choices=["dshow", "msmf", "any"], default="msmf")
     parser.add_argument("--settle", type=float, default=0.6)
+    parser.add_argument("--max-step", type=float, default=12.0)
     parser.add_argument("--width", type=int, default=320)
     parser.add_argument("--height", type=int, default=240)
     parser.add_argument("--cooldown", type=float, default=45.0)
@@ -76,6 +79,9 @@ def main() -> None:
             "--strategy", args.strategy,
             "--run-id", run_id,
             "--scene", args.scene,
+            "--place", args.place,
+            "--note", args.note,
+            "--max-step", str(args.max_step),
             "--settle", str(args.settle),
             "--width", str(args.width),
             "--height", str(args.height),
