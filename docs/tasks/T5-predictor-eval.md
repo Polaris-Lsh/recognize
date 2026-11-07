@@ -14,15 +14,17 @@ Depends on: 采集数据（`experiments/collect_session.py`）
 ## 输入
 
 ```text
-data/experiments/<test_run>/index.csv
-data/experiments/<test_run>/frames/
-data/experiments/<train_run>/index.csv
-data/experiments/<train_run>/frames/
+data/experiments/<train_scene_1>/
+data/experiments/<train_scene_2>/
+data/experiments/<train_scene_3>/
+data/experiments/<heldout_scene>/     # test, never train
+data/experiments/<same_scene_test>/   # optional same-scene test
 ```
 
-- 测试集单独 session，不参与训练；
+- 训练场景与留出场景按 `scene_id` 分开；
+- 留出场景绝不参与训练/调参；
 - 实际角 `pan/tilt`、相对 `dpan/dtilt`；
-- 固定 `scene_id`、分辨率、等待时间。
+- `events.csv`（外部运动/遮挡时间段）只用于 C 分析，不进模型。
 
 ## 交付
 
@@ -30,26 +32,31 @@ data/experiments/<train_run>/frames/
   - 读 train/test index；按连续帧构造 `(img_t, action, img_t+1)`；
   - 64×64 或 96×96，RGB/灰度固定；
   - 每帧 per-image 标准化；训练加亮度/对比度/gamma 随机增强（不改变动作标签）；
-  - 小 CNN encoder-decoder 或 ConvLSTM；
+  - 优先从零训练小 autoencoder + latent predictor；像素 decoder 作为辅助；
+  - 小 CNN/ConvLSTM；不加载任何预训练权重；
   - 动作编码：归一化 + sin/cos（可选）；
   - 三个条件：True / None(action=0) / Shuffle(打乱 action)；
   - 3 seeds；同架构/参数量/步数；
-  - 输出 `results/metrics.csv`、`results/predictions/*.png`、loss 曲线。
+  - 输出 `results/metrics.csv`（同场景/跨场景分开）、`results/predictions/*.png`、loss 曲线。
 - `experiments/probe_action.py`
   - 从 True/Shuffle 模型 latent 线性回归 `dpan/dtilt`；
   - 输出 R²/MAE，按 seed。
 - `experiments/plot_results.py`
-  - 三柱误差图（均值+CI）；
+  - 同场景/跨场景三柱误差图（均值+CI）；
   - 误差随 |dpan|/|dtilt| 曲线；
   - 最差 20 个预测样本。
+- `experiments/analyze_surprise.py`
+  - 按 `events.csv` 比较自己运动段 vs 外部运动/遮挡段残差；
+  - 输出 `results/surprise.csv` / 图。
 - `docs/research/T5-results.md`
   - 数据量、训练配置、主结果、失败样本、结论。
 
 ## 约束
 
 - 不加载 CLIP/DINO/检测器；
-- 测试集绝不参与训练/调参；
-- 训练/验证按 session 划分，不按帧打乱；
+- 测试场景绝不参与训练/调参；
+- 训练/验证按 scene/session 划分，不按帧打乱；
+- 同场景/跨场景结果分开报，不混成一个“成功”；
 - 先跑通小数据，再扩；
 - 结果不好也写，不篡改；
 - 不把预测误差说成“理解”。
@@ -67,8 +74,9 @@ data/experiments/<train_run>/frames/
 ```bash
 CLAIRE_PY=D:/Dev/maybe-useful/recognition/.venv/Scripts/python.exe
 PYTHONPATH=. "$CLAIRE_PY" -B -m experiments.train_eval_predictor \
-  --train data/experiments/train_random_01 \
-  --test data/experiments/test_01 \
+  --train data/experiments/train_dorm_desk data/experiments/train_dorm_corner data/experiments/train_classroom \
+  --test-heldout data/experiments/test_heldout \
+  --test-same data/experiments/test_same_scene \
   --seeds 3
 PYTHONPATH=. "$CLAIRE_PY" -B -m experiments.probe_action --run results/latest
 PYTHONPATH=. "$CLAIRE_PY" -B -m experiments.plot_results --run results/latest

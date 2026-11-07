@@ -110,7 +110,7 @@ def choose_pose(
     # For coverage/error, sample local candidates and pick by the policy.
     candidates = [small_step() for _ in range(12)]
     if strategy == "coverage":
-        scored = [(counts[bin_key(p, t)], p, t) for p, t in candidates]
+        scored = [(counts.get(bin_key(p, t), 0), p, t) for p, t in candidates]
         best = min(s[0] for s in scored)
         return rng.choice([(p, t) for c, p, t in scored if c == best])
     if strategy == "error":

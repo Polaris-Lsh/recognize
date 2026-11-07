@@ -5,6 +5,8 @@
 
 一个真实的二轴摄像头云台 + 一个小预测模型 + 一套可证伪的对照。
 
+**不特意布置干净场景**：在真实环境采数，记录而不是控制；训练几个场景，留出一个没见过的场景测试。
+
 ## 现在在做什么
 
 - 硬件：MF200 UVC + 2× MG90S + ESP32-S3 + 5V3A；
@@ -15,11 +17,12 @@
 - 探针：表征能否线性解码动作；
 - 探索：随机 vs 覆盖/误差驱动（时间够）。
 
-## 当前状态（2026-11-07）
+## 当前状态（2026-11-08）
 
 - 固件已烧录；COM4；`?` 回 `S,...`；两轴可动。
-- 正式数据**尚未采集**。
+- 正式数据**尚未采集**；`smoke_01` 只验证了机械/串口，不可用。
 - 采集/长跑脚本已就绪；训练/评估任务 T5 待实现。
+- 方案已改为**自然多场景 + 留出场景**；不清场，记录 scene_id/光照/机位/外部运动。
 - 过时文档已归档到 `docs/archive/`。
 
 ## 快速开始
@@ -32,15 +35,15 @@ cd D:\Dev\maybe-useful\recognition
   --port COM4 --camera 1 --backend msmf --steps 10 `
   --split val --strategy random --max-step 12 --run-id smoke_02 --scene dorm_a
 
-# 固定测试集：200 步，单独 session，永不训练
+# 训练场景：每个场景 300–500 步（重复换 --scene）
+.\.venv\Scripts\python.exe -m experiments.collect_session `
+  --port COM4 --camera 1 --backend msmf --steps 400 `
+  --split train --strategy random --max-step 12 --run-id train_dorm_desk --scene dorm_desk
+
+# 留出场景：200 步，永不训练
 .\.venv\Scripts\python.exe -m experiments.collect_session `
   --port COM4 --camera 1 --backend msmf --steps 200 `
-  --split test --strategy random --max-step 12 --run-id test_01 --scene dorm_a
-
-# 主随机经验：1200 步
-.\.venv\Scripts\python.exe -m experiments.collect_session `
-  --port COM4 --camera 1 --backend msmf --steps 1200 `
-  --split train --strategy random --max-step 12 --run-id train_random_01 --scene dorm_a
+  --split test --strategy random --max-step 12 --run-id test_heldout --scene heldout_scene
 ```
 
 数据在 `data/experiments/<run_id>/`：`protocol.json`、`index.csv`、`frames/`。
@@ -64,9 +67,9 @@ cd D:\Dev\maybe-useful\recognition
 
 ## 边界
 
-- 单场景、小数据、二轴、像素级预测；
+- 多场景自然数据、小数据、二轴、latent/pixel prediction；
 - 不做物体识别/语义/语言/完整世界模型；
-- 不声称意识、通用理解、跨场景泛化；
+- 不声称意识、通用理解、**通用**跨场景泛化；只报“留出场景 pilot”成立/失败；
 - 成功不必须是正面：干净的否定同样是结果。
 
 ## 硬件/环境
