@@ -32,7 +32,7 @@ def main() -> None:
     parser.add_argument("--scene", default="desk_a")
     parser.add_argument("--port", default="COM4")
     parser.add_argument("--camera", type=int, default=1)
-    parser.add_argument("--backend", choices=["dshow", "msmf", "any"], default="dshow")
+    parser.add_argument("--backend", choices=["dshow", "msmf", "any"], default="msmf")
     parser.add_argument("--settle", type=float, default=0.6)
     parser.add_argument("--width", type=int, default=320)
     parser.add_argument("--height", type=int, default=240)

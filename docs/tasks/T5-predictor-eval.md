@@ -29,6 +29,7 @@ data/experiments/<train_run>/frames/
 - `experiments/train_eval_predictor.py`
   - 读 train/test index；按连续帧构造 `(img_t, action, img_t+1)`；
   - 64×64 或 96×96，RGB/灰度固定；
+  - 每帧 per-image 标准化；训练加亮度/对比度/gamma 随机增强（不改变动作标签）；
   - 小 CNN encoder-decoder 或 ConvLSTM；
   - 动作编码：归一化 + sin/cos（可选）；
   - 三个条件：True / None(action=0) / Shuffle(打乱 action)；

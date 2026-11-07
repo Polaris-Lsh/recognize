@@ -29,18 +29,18 @@ cd D:\Dev\maybe-useful\recognition
 
 # 10 步 smoke：先确认相机、角度、方向、曝光
 .\.venv\Scripts\python.exe -m experiments.collect_session `
-  --port COM4 --camera 1 --backend dshow --steps 10 `
-  --split val --strategy grid --run-id smoke_01 --scene desk_a
+  --port COM4 --camera 1 --backend msmf --steps 10 `
+  --split val --strategy random --max-step 12 --run-id smoke_02 --scene dorm_a
 
 # 固定测试集：200 步，单独 session，永不训练
 .\.venv\Scripts\python.exe -m experiments.collect_session `
-  --port COM4 --camera 1 --backend dshow --steps 200 `
-  --split test --strategy grid --run-id test_01 --scene desk_a
+  --port COM4 --camera 1 --backend msmf --steps 200 `
+  --split test --strategy random --max-step 12 --run-id test_01 --scene dorm_a
 
 # 主随机经验：1200 步
 .\.venv\Scripts\python.exe -m experiments.collect_session `
-  --port COM4 --camera 1 --backend dshow --steps 1200 `
-  --split train --strategy random --run-id train_random_01 --scene desk_a
+  --port COM4 --camera 1 --backend msmf --steps 1200 `
+  --split train --strategy random --max-step 12 --run-id train_random_01 --scene dorm_a
 ```
 
 数据在 `data/experiments/<run_id>/`：`protocol.json`、`index.csv`、`frames/`。

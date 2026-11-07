@@ -84,27 +84,41 @@ def choose_pose(
     rng: random.Random,
     counts: dict[tuple[int, int], int],
     error_map: dict[str, float] | None,
+    current: tuple[float, float],
+    max_step: float,
 ) -> tuple[float, float]:
     if strategy == "grid":
         return grid_pose(step)
+
+    cur_pan, cur_tilt = current
+
+    def clamp_pose(pan: float, tilt: float) -> tuple[float, float]:
+        return (
+            max(-40.0, min(40.0, pan)),
+            max(-20.0, min(20.0, tilt)),
+        )
+
+    def small_step() -> tuple[float, float]:
+        return clamp_pose(
+            cur_pan + rng.uniform(-max_step, max_step),
+            cur_tilt + rng.uniform(-max_step, max_step),
+        )
+
     if strategy == "random":
-        return rng.uniform(-40, 40), rng.uniform(-20, 20)
+        return small_step()
+
+    # For coverage/error, sample local candidates and pick by the policy.
+    candidates = [small_step() for _ in range(12)]
     if strategy == "coverage":
-        # least-visited bin, with random tie-breaking
-        all_bins = [(pi, ti) for pi in range(5) for ti in range(3)]
-        m = min(counts[b] for b in all_bins)
-        candidates = [b for b in all_bins if counts[b] == m]
-        pi, ti = rng.choice(candidates)
-        return pose_in_bin(pi, ti, rng)
+        scored = [(counts[bin_key(p, t)], p, t) for p, t in candidates]
+        best = min(s[0] for s in scored)
+        return rng.choice([(p, t) for c, p, t in scored if c == best])
     if strategy == "error":
         if not error_map:
             raise RuntimeError("--error-map required for strategy=error")
-        all_bins = [(pi, ti) for pi in range(5) for ti in range(3)]
-        # pick the bin with highest recorded error; tie random
-        scored = [(error_map.get(f"{pi},{ti}", 0.0), pi, ti) for pi, ti in all_bins]
+        scored = [(error_map.get(f"{bin_key(p, t)[0]},{bin_key(p, t)[1]}", 0.0), p, t) for p, t in candidates]
         best = max(s[0] for s in scored)
-        pi, ti = rng.choice([(p, t) for e, p, t in scored if abs(e - best) < 1e-9])
-        return pose_in_bin(pi, ti, rng)
+        return rng.choice([(p, t) for e, p, t in scored if abs(e - best) < 1e-9])
     raise ValueError(strategy)
 
 
@@ -112,13 +126,14 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", default="COM4")
     parser.add_argument("--camera", type=int, default=1)
-    parser.add_argument("--backend", choices=["dshow", "msmf", "any"], default="dshow")
+    parser.add_argument("--backend", choices=["dshow", "msmf", "any"], default="msmf")
     parser.add_argument("--steps", type=int, default=200)
     parser.add_argument("--split", choices=["train", "val", "test"], default="train")
     parser.add_argument("--strategy", choices=["grid", "random", "coverage", "error"], default="random")
     parser.add_argument("--run-id", default="")
     parser.add_argument("--scene", default="desk_a")
     parser.add_argument("--settle", type=float, default=0.6)
+    parser.add_argument("--max-step", type=float, default=12.0, help="max degrees per step for random/coverage/error")
     parser.add_argument("--width", type=int, default=320)
     parser.add_argument("--height", type=int, default=240)
     parser.add_argument("--seed", type=int, default=7)
@@ -177,7 +192,7 @@ def main() -> None:
 
     with HeadClient(args.port) as head:
         for step in range(args.steps):
-            pan, tilt = choose_pose(args.strategy, step, rng, counts, error_map)
+            pan, tilt = choose_pose(args.strategy, step, rng, counts, error_map, (prev_pan or 0.0, prev_tilt or 0.0), args.max_step)
             head.send_pose(pan, tilt)
             status = wait_for_pose(head, pan, tilt)
             time.sleep(args.settle)
