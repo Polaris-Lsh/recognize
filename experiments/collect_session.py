@@ -31,6 +31,7 @@ import random
 import subprocess
 import time
 from collections import defaultdict
+from datetime import datetime
 from pathlib import Path
 
 import cv2
@@ -132,6 +133,8 @@ def main() -> None:
     parser.add_argument("--strategy", choices=["grid", "random", "coverage", "error"], default="random")
     parser.add_argument("--run-id", default="")
     parser.add_argument("--scene", default="desk_a")
+    parser.add_argument("--place", default="", help="alias for scene/place id")
+    parser.add_argument("--note", default="")
     parser.add_argument("--settle", type=float, default=0.6)
     parser.add_argument("--max-step", type=float, default=12.0, help="max degrees per step for random/coverage/error")
     parser.add_argument("--width", type=int, default=320)
@@ -141,6 +144,7 @@ def main() -> None:
     parser.add_argument("--out", default=str(ROOT / "data" / "experiments"))
     args = parser.parse_args()
 
+    place = args.place or args.scene
     run_id = args.run_id or f"{args.split}_{args.strategy}_{int(time.time())}"
     out = Path(args.out) / run_id
     frames_dir = out / "frames"
@@ -170,7 +174,7 @@ def main() -> None:
         "run_id": run_id,
         "phase": args.split,
         "strategy": args.strategy,
-        "scene_id": args.scene,
+        "scene_id": place,
         "settle_ms": int(args.settle * 1000),
         "width": args.width,
         "height": args.height,
@@ -183,6 +187,7 @@ def main() -> None:
         "tilt_limit": TILT_LIMIT,
         "git_hash": git_hash,
         "created_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "note": args.note,
     }
     (out / "protocol.json").write_text(json.dumps(protocol, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -212,6 +217,7 @@ def main() -> None:
             prev_pan, prev_tilt = settled.pan, settled.tilt
             counts[bin_key(settled.pan, settled.tilt)] += 1
 
+            wall_dt = datetime.now().astimezone()
             rows.append({
                 "run_id": run_id,
                 "phase": args.split,
@@ -219,6 +225,8 @@ def main() -> None:
                 "split": args.split,
                 "frame_id": step,
                 "timestamp_ms": settled.timestamp_ms,
+                "wall_time": wall_dt.isoformat(timespec="seconds"),
+                "hour": f"{wall_dt.hour + wall_dt.minute / 60:.3f}",
                 "pan": f"{settled.pan:.3f}",
                 "tilt": f"{settled.tilt:.3f}",
                 "target_pan": f"{pan:.3f}",
@@ -226,7 +234,7 @@ def main() -> None:
                 "dpan": f"{dpan:.3f}",
                 "dtilt": f"{dtilt:.3f}",
                 "file": f"frames/{name}",
-                "scene_id": args.scene,
+                "scene_id": place,
                 "settle_ms": int(args.settle * 1000),
                 "width": args.width,
                 "height": args.height,

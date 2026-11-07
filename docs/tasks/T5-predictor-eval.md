@@ -24,6 +24,7 @@ data/experiments/<same_scene_test>/   # optional same-scene test
 - 训练场景与留出场景按 `scene_id` 分开；
 - 留出场景绝不参与训练/调参；
 - 实际角 `pan/tilt`、相对 `dpan/dtilt`；
+- `wall_time/hour` 作为内部时钟；place 标签只用于评估，不输入；
 - `events.csv`（外部运动/遮挡时间段）只用于 C 分析，不进模型。
 
 ## 交付
@@ -35,6 +36,7 @@ data/experiments/<same_scene_test>/   # optional same-scene test
   - 优先从零训练小 autoencoder + latent predictor；像素 decoder 作为辅助；
   - 小 CNN/ConvLSTM；不加载任何预训练权重；
   - 动作编码：归一化 + sin/cos（可选）；
+  - 时间编码：`(sin(2πh/24), cos(2πh/24))`；同时跑 time-aware / time-blind；
   - 三个条件：True / None(action=0) / Shuffle(打乱 action)；
   - 3 seeds；同架构/参数量/步数；
   - 输出 `results/metrics.csv`（同场景/跨场景分开）、`results/predictions/*.png`、loss 曲线。
@@ -48,6 +50,10 @@ data/experiments/<same_scene_test>/   # optional same-scene test
 - `experiments/analyze_surprise.py`
   - 按 `events.csv` 比较自己运动段 vs 外部运动/遮挡段残差；
   - 输出 `results/surprise.csv` / 图。
+- `experiments/visualize_latent.py`
+  - 对 latent 做 PCA/UMAP，按 place/time 着色；
+  - 不把 place/time 输入模型；只用于看结构是否自己出现；
+  - 输出 `results/latent_place.png`、`results/latent_time.png`。
 - `docs/research/T5-results.md`
   - 数据量、训练配置、主结果、失败样本、结论。
 
