@@ -20,10 +20,11 @@ README.md   本页
 - 硬件：MF200 + 2× MG90S + ESP32-S3；相机 App 关闭后 MSMF 正常。
 - 夜间数据：**10,010 帧 / 125 chunk**（wardrobe，01:00–06:00，单地点/单时段）。
 - 同场景 test（wardrobe）：True 0.0219 vs Zero 0.0645，A 成立。
-- 同位置新 run（desk）：True 0.0565 vs Zero 0.0561，Copy 0.0288，A **未成立**；加同桌 train 后从 0.2374 降到 0.0565，覆盖有效但仍不如 copy。
-- bed 新位置 test：True 0.1747 vs Zero 0.1698，Copy 0.1423；A **失败**。
+- 数据审计（action 与帧差相关）：wardrobe 0.747 可用；desk −0.144、bed −0.016 **不可用于 A**。
+- 因此 desk/bed 的“A 失败”不是模型结论：动作标签没有解释画面变化（手持/装配/机位问题）。
+- **唯一有效的 A 证据**：wardrobe 同场景 test，True 0.0219 vs Zero 0.0645。
 - B/分组**不支持**：mask 接近均匀；不能叫 Slot Attention/segmentation。
-- 结论：动作条件预测是**位置/视角特定**的；同场景成立，换视角/换位置失败。
+- 结论：跨位置结论暂不能下；先把 action 测量做对。
 - 架构 + Viewer 交给 Claude；本仓库只保留需求简报，不预写实现。
 
 ## 快速开始
