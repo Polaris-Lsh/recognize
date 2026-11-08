@@ -60,9 +60,9 @@ A/B 是主证据；C/E 是“有趣现象”，时间不够可只报未完成。
 
 ### 阶段 2：跨场景 A/B/C（11/8 晚–11/9）
 
-1. 训练 time-aware/time-blind × True/None/Shuffle（多场景混合）；
+1. 训练 True/None/Shuffle（多场景混合）；时间/地点不输入；
 2. 分别报同场景/留出场景的 A；B 报跨场景探针；
-3. C：自己运动 vs 外部事件段残差；D：latent 按 place/time 的 PCA/UMAP；
+3. C：自己运动 vs 外部事件段残差；D：latent 按 place/time 的 PCA/UMAP（只可视化，不输入）；
 4. 3 seeds；不拿测试场景调参。
 
 ### 阶段 3：主动探索（11/9，时间够）
@@ -104,7 +104,7 @@ A/B 是主证据；C/E 是“有趣现象”，时间不够可只报未完成。
 |---|---|
 | 11/8 上午 | 自然场景 smoke；确认出图/角度/曝光 |
 | 11/8 下午 | 多位置 × 时段采集；留出位置/时段 |
-| 11/8 晚 | time-aware/blind × True/None/Shuffle；同/跨场景 A/B |
+| 11/8 晚 | True/None/Shuffle；同/跨场景 A/B；latent 可视化 |
 | 11/9 上午 | C 外部运动残差；D 时间/地点 latent 可视化；E 可选 |
 | 11/9 下午 | 冻结数字/图；录视频；排练 |
 | 11/10 | 下午报告 |
