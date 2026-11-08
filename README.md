@@ -56,9 +56,9 @@ cd D:\Dev\maybe-useful\recognition
 | `STATE.md` | 事实状态、风险、下一步 |
 | `docs/实验方案-正式.md` | 预注册协议：A/B/E、三对照、数据规范 |
 | `docs/实验讲解手册.md` | 每阶段目的/数据/结论/口播 |
-| `docs/架构-v2.md` | 场景表征 + 动力学 + 实时 Viewer |
+| `docs/Claude-任务简报.md` | 交给 Claude 的背景/需求/约束，不指定架构 |
+| `docs/发展映射.md` | 每个实验对应人类早期视觉的哪一步 |
 | `docs/失败分析清单.md` | 失败原因、基线、排除实验 |
-| `docs/tasks/T6-architecture.md` | Claude 的架构实现任务 |
 | `docs/文献地图.md` | 按问题找论文，不按论文找答案 |
 | `docs/自动化与自主探索.md` | 长跑架构、主动探索的三种原理 |
 | `docs/报告-叙事与互动-v2.md` | 现场报告：人先体验→设备同做→对照→边界 |
