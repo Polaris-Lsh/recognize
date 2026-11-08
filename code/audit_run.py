@@ -40,17 +40,21 @@ def main() -> None:
 
     a = np.asarray(actions); d = np.asarray(diffs)
     corr = float(np.corrcoef(a, d)[0, 1]) if len(a) > 2 else float("nan")
+    small = len(a) < 20
+    usable = (corr >= args.min_corr) if not small else None
     result = {
         "run": args.run.name,
         "pairs": len(a),
         "action_median_deg": float(np.median(a)) if len(a) else None,
         "framediff_median": float(np.median(d)) if len(d) else None,
         "action_framediff_corr": corr,
-        "usable_for_A": bool(corr >= args.min_corr),
+        "usable_for_A": usable,
+        "status": "small_sample" if small else ("pass" if corr >= args.min_corr else "suspect"),
         "min_corr": args.min_corr,
+        "note": "small samples only warn; do not reject camera based on correlation alone",
     }
     print(result)
-    if not result["usable_for_A"]:
+    if result["usable_for_A"] is False:
         raise SystemExit(2)
 
 

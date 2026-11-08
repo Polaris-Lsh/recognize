@@ -25,6 +25,14 @@ README.md   本页
 - **唯一有效的 A 证据**：wardrobe 同场景 test，True 0.0219 vs Zero 0.0645。
 - B/分组**不支持**：mask 接近均匀；不能叫 Slot Attention/segmentation。
 - 结论：跨位置结论暂不能下；先把 action 测量做对。
+
+## 第二阶段 E2.1（2026-11-08 晚）
+
+- 平衡数据：self / external / occlusion / handheld 各 300 帧（条件带相位标注）。
+- 模型：短序列 GRU 潜空间 + 重建从 z 走；occlusion 为 held-out 条件。
+- 结果：70 帧遮挡中状态不崩（0.038→0.049，解除后回落 0.041）；
+  但 **EMA(0.5) 比学到的 GRU 更稳（0.032 vs 0.049）**——不能把"记忆"与"低通滤波"区分开。
+- 下一步：E2.1b 违反预期（遮挡期间移走/换物体），物体层面检验恒存。详见 `docs/12-E2.1能力卡.md`。
 - 架构 + Viewer 交给 Claude；本仓库只保留需求简报，不预写实现。
 
 ## 快速开始
