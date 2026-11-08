@@ -54,8 +54,9 @@ class SeqDataset(Dataset):
 
 
 class TemporalWorld(nn.Module):
-    def __init__(self, z_dim: int = 128):
+    def __init__(self, z_dim: int = 128, gated: bool = False):
         super().__init__()
+        self.gated = gated
         self.enc = nn.Sequential(
             nn.Conv2d(3, 32, 4, 2, 1), nn.ReLU(),
             nn.Conv2d(32, 64, 4, 2, 1), nn.ReLU(),
@@ -81,9 +82,18 @@ class TemporalWorld(nn.Module):
             # reconstruction must come from z (single-frame path),
             # otherwise h collapses to a constant that satisfies recon
             # with an average image.
-            recons.append(self.dec(z))
+            recon = self.dec(z)
+            recons.append(recon)
             zs.append(z)
-            h = self.rnn(torch.cat([z, actions[:, t]], dim=1), h)
+            h_new = self.rnn(torch.cat([z.detach(), actions[:, t]], dim=1), h)
+            if self.gated:
+                # one-variable experiment: trust old state when input is hard
+                # to reconstruct (occluded / anomalous).
+                e = ((recon - frames[:, t]) ** 2).mean(dim=(1, 2, 3))
+                gate = torch.exp(-10.0 * e.detach()).unsqueeze(1)
+                h = gate * h_new + (1.0 - gate) * h
+            else:
+                h = h_new
             hs.append(h)  # post-update memory: includes frame t
         return torch.stack(hs, 1), torch.stack(recons, 1), torch.stack(zs, 1)
 
@@ -202,13 +212,15 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--epochs", type=int, default=10)
     ap.add_argument("--eval", action="store_true", help="load checkpoint, skip training")
+    ap.add_argument("--gated", action="store_true", help="protect state from hard-to-reconstruct input")
     args = ap.parse_args()
     train_runs = ["e21_self_002", "e21_external_001", "e21_handheld_001"]
     test_run = "e21_occlusion_001"
-    model = TemporalWorld().to(DEVICE)
+    ckpt = OUT / (("temporal_world_gated_v2.pt") if args.gated else ("temporal_world_v2.pt"))
+    model = TemporalWorld(gated=args.gated).to(DEVICE)
     if args.eval:
-        model.load_state_dict(torch.load(OUT / "temporal_world.pt", map_location=DEVICE))
-        print("loaded checkpoint", OUT / "temporal_world.pt")
+        model.load_state_dict(torch.load(ckpt, map_location=DEVICE))
+        print("loaded checkpoint", ckpt)
     else:
         ds = SeqDataset(train_runs)
         print("train sequences", len(ds), "device", DEVICE)
@@ -219,8 +231,8 @@ def main() -> None:
             v = run_epoch(model, loader, DEVICE, opt, True)
             print(f"epoch {ep+1}: loss {v[0]:.4f} recon {v[1]:.4f} dyn {v[2]:.4f}")
             history.append(v.tolist())
-        torch.save(model.state_dict(), OUT / "temporal_world.pt")
-        (OUT / "history.json").write_text(json.dumps(history), encoding="utf-8")
+        torch.save(model.state_dict(), ckpt)
+        (ckpt.parent / (ckpt.stem + "_history.json")).write_text(json.dumps(history), encoding="utf-8")
     metrics = evaluate_persistence(model, test_run, DEVICE)
     (OUT / "metrics.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(metrics, ensure_ascii=False, indent=2))
