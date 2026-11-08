@@ -106,7 +106,11 @@ def load_splits(seed: int = SEED) -> dict:
     """
     wardrobe = sorted([r for r in DATA.glob("train_random_*") if r.is_dir()])
     desk = sorted([r for r in DATA.glob("train_T6_desk_*") if r.is_dir()])
-    extra_test = sorted([r for r in DATA.glob("test_*") if r.is_dir()])
+    extra_test = sorted([
+        r for r in DATA.glob("test_*")
+        if r.is_dir() and not r.name.startswith("test_same_")
+    ])
+    test_same_desk = sorted([r for r in DATA.glob("test_same_*") if r.is_dir()])
     extra_train = sorted([
         r for r in DATA.glob("train_*")
         if r.is_dir()
@@ -126,6 +130,7 @@ def load_splits(seed: int = SEED) -> dict:
         "train": [r.name for r in train_runs],
         "val": [r.name for r in val_runs],
         "test_same": [r.name for r in test_same],
+        "test_same_desk": [r.name for r in test_same_desk],
         "test_cross": [r.name for r in test_cross],
         "extra_train": [r.name for r in extra_train],
         "note": "run-level; test_* never used for training/tuning; action for pair uses row_t1",

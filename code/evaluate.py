@@ -23,7 +23,7 @@ from models.sacp import SACP
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="data/results/T6/model_best.pt")
-    ap.add_argument("--split", choices=["train", "val", "test_same", "test_cross"], default="val")
+    ap.add_argument("--split", choices=["train", "val", "test_same", "test_same_desk", "test_cross"], default="val")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--out", default="data/results/T6/eval.json")
     args = ap.parse_args()
