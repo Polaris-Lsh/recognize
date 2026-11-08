@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Claire: Live Viewer",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/code/live_viewer.py",
+      "args": [
+        "--model", "${workspaceFolder}/data/results/T6/model_best.pt",
+        "--camera", "1",
+        "--backend", "msmf"
+      ],
+      "env": {"PYTHONPATH": "${workspaceFolder}/code"},
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "Claire: Replay Viewer",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/code/viewer_realtime.py",
+      "args": [
+        "--model", "${workspaceFolder}/data/results/T6/model_best.pt",
+        "--data-dir", "${workspaceFolder}/data/experiments/train_random_20261108_010025_000"
+      ],
+      "env": {"PYTHONPATH": "${workspaceFolder}/code"},
+      "console": "integratedTerminal",
+      "justMyCode": false
+    }
+  ]
+}

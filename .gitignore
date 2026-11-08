@@ -60,7 +60,6 @@ weights/
 *.tflite
 
 # IDE
-.vscode/
 .idea/
 *.swp
 *.swo

@@ -53,6 +53,22 @@ $env:PYTHONPATH="code"
 
 数据：`data/experiments/<run_id>/`；pilot 结果：`data/results/night_pilot/`。
 
+## VSCode
+
+**只选项目解释器**：
+
+```text
+D://Dev//maybe-useful//recognition//.venv//Scripts//python.exe
+```
+
+不要选 Python 3.14 全局、uv 缓存或 conda base；那些都没有 torch。  
+`.vscode/settings.json` 已固定解释器、`PYTHONPATH=code`、Pylance 路径；`launch.json` 有：
+
+- `Claire: Live Viewer`（实时相机）
+- `Claire: Replay Viewer`（回放一段数据）
+
+F5 选对应配置即可。运行前关闭 Windows Camera App，否则相机被独占。
+
 ## 文档
 
 | 文件 | 作用 |
