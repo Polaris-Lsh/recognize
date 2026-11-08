@@ -106,6 +106,7 @@ def load_splits(seed: int = SEED) -> dict:
     """
     wardrobe = sorted([r for r in DATA.glob("train_random_*") if r.is_dir()])
     desk = sorted([r for r in DATA.glob("train_T6_desk_*") if r.is_dir()])
+    extra_test = sorted([r for r in DATA.glob("test_*") if r.is_dir()])
     random.Random(seed).shuffle(wardrobe)
     n_test_same = max(1, int(len(wardrobe) * 0.12))
     n_val = max(1, int(len(wardrobe) * 0.16))
@@ -113,7 +114,7 @@ def load_splits(seed: int = SEED) -> dict:
     train_runs = wardrobe[:n_train]
     val_runs = wardrobe[n_train:n_train + n_val]
     test_same = wardrobe[n_train + n_val:]
-    test_cross = desk
+    test_cross = desk + extra_test
     split = {
         "seed": seed,
         "train": [r.name for r in train_runs],
