@@ -19,9 +19,11 @@ README.md   本页
 
 - 硬件：MF200 + 2× MG90S + ESP32-S3；相机 App 关闭后 MSMF 正常。
 - 夜间数据：**10,010 帧 / 125 chunk**（wardrobe，01:00–06:00，单地点/单时段）。
-- T6 修正时序并重训：val True 0.0547 vs Zero 0.0895（−38.8%），Shuffle 0.1193，Copy 0.1813；A 在 val 上成立。
+- 修正时序后正式 test：
+  - 同场景 test：True 0.0216 vs Zero 0.0651（−67%），A 成立；
+  - 跨位置 test（desk，未训练）：True 0.2639 vs Zero 0.2304，Copy 0.1754，A **失败**。
 - B/分组**不支持**：mask 接近均匀；不能叫 Slot Attention/segmentation。
-- 结论：只是阶段 0 的 pilot；不能声称跨场景/时间泛化。
+- 结论：动作条件预测是**位置特定**的；没有跨位置泛化。
 - 架构 + Viewer 交给 Claude；本仓库只保留需求简报，不预写实现。
 
 ## 快速开始

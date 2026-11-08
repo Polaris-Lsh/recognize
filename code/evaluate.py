@@ -23,14 +23,15 @@ from models.sacp import SACP
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="data/results/T6/model_best.pt")
-    ap.add_argument("--split", choices=["val", "train"], default="val")
+    ap.add_argument("--split", choices=["train", "val", "test_same", "test_cross"], default="val")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--out", default="data/results/T6/eval.json")
     args = ap.parse_args()
 
     torch.manual_seed(args.seed); np.random.seed(args.seed)
-    train_runs, val_runs = train.load_train_val_split(0.85)
-    runs = val_runs if args.split == "val" else train_runs
+    splits = train.load_splits(seed=args.seed)
+    train_runs = [train.DATA / n for n in splits["train"]]
+    runs = [train.DATA / n for n in splits[args.split]]
     ds = train.NightDataset(runs)
     dl = DataLoader(ds, batch_size=32, shuffle=False, collate_fn=train.collate_fn)
     # Real mean-target baseline from the training split (not zero image).

@@ -98,20 +98,38 @@ def collate_fn(batch):
     return torch.stack([x[0] for x in batch]), torch.stack([x[1] for x in batch]), torch.stack([x[2] for x in batch])
 
 
-def load_train_val_split(split_ratio: float = 0.8):
-    """Load runs and split into train/val by run, never by frame."""
-    runs = sorted([r for r in DATA.glob("train_*") if r.is_dir()])
-    random.shuffle(runs)
-    n_train = int(len(runs) * split_ratio)
-    train_runs, val_runs = runs[:n_train], runs[n_train:]
+def load_splits(seed: int = SEED) -> dict:
+    """Run-level train/val/test split.
+
+    - train/val/test_same: wardrobe night runs, split by run.
+    - test_cross: desk runs, never trained on.
+    """
+    wardrobe = sorted([r for r in DATA.glob("train_random_*") if r.is_dir()])
+    desk = sorted([r for r in DATA.glob("train_T6_desk_*") if r.is_dir()])
+    random.Random(seed).shuffle(wardrobe)
+    n_test_same = max(1, int(len(wardrobe) * 0.12))
+    n_val = max(1, int(len(wardrobe) * 0.16))
+    n_train = len(wardrobe) - n_test_same - n_val
+    train_runs = wardrobe[:n_train]
+    val_runs = wardrobe[n_train:n_train + n_val]
+    test_same = wardrobe[n_train + n_val:]
+    test_cross = desk
     split = {
-        "seed": SEED,
+        "seed": seed,
         "train": [r.name for r in train_runs],
         "val": [r.name for r in val_runs],
-        "note": "run-level split; action for pair (x_t,x_t1) comes from row_t1",
+        "test_same": [r.name for r in test_same],
+        "test_cross": [r.name for r in test_cross],
+        "note": "run-level; test_* never used for training/tuning; action for pair uses row_t1",
     }
     (RESULTS / "splits.json").write_text(json.dumps(split, ensure_ascii=False, indent=2), encoding="utf-8")
-    return train_runs, val_runs
+    return split
+
+
+def load_train_val_split(split_ratio: float = 0.8):
+    """Backward-compatible wrapper; use load_splits for test sets."""
+    split = load_splits()
+    return split["train"], split["val"]
 
 
 def train_epoch(model, train_loader, opt, device):
@@ -219,9 +237,13 @@ def smoke_test():
 def train_full():
     """Full training on night data."""
     print("[TRAIN] Splitting runs...")
-    train_runs, val_runs = load_train_val_split(split_ratio=0.85)
+    split = load_splits()
+    train_runs = [DATA / n for n in split["train"]]
+    val_runs = [DATA / n for n in split["val"]]
     print(f"  train: {len(train_runs)} runs")
     print(f"  val: {len(val_runs)} runs")
+    print(f"  test_same: {len(split['test_same'])} runs")
+    print(f"  test_cross: {len(split['test_cross'])} runs (never trained)")
 
     print("[TRAIN] Loading datasets...")
     train_dataset = NightDataset(train_runs, img_size=IMG_SIZE)
