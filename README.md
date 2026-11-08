@@ -26,6 +26,18 @@ README.md   本页
 - B/分组**不支持**：mask 接近均匀；不能叫 Slot Attention/segmentation。
 - 结论：跨位置结论暂不能下；先把 action 测量做对。
 
+## 实验台与说明书
+
+- `code/bench.py`：手动实验台——你决定何时转头/遮挡/移物，事件手动标记，输出兼容分析管线；
+- `docs/14-实验说明书.md`：从零讲清每个变量、每次操作、每份数据、每个统计量。
+
+运行（终端里执行，窗口内按键操作）：
+
+```powershell
+$env:PYTHONPATH="code"
+.venv\Scripts\python.exe code\bench.py --run-id my_exp_001 --place shelf --object pen
+```
+
 ## 第二阶段 E2.1（2026-11-08 晚）
 
 - 平衡数据：self / external / occlusion / handheld 各 300 帧（条件带相位标注）。
