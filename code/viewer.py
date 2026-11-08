@@ -148,8 +148,9 @@ class LiveViewer:
         self.head = HeadClient(port)
         self.head.connect()
 
-        self.prev_action = np.array([0.0, 0.0])
-        self.prev_frame = None
+        self.prev_status = None
+        self.prev_frame_small = None
+        self.prev_a_pred = None
         self.fullscreen = fullscreen
         self.fps_buffer = []
 
@@ -207,27 +208,36 @@ class LiveViewer:
 
             # Get head status
             status = self.head.read_latest()
-            if status and self.prev_frame is not None:
-                dpan = status.pan - self.prev_action[0]
-                dtilt = status.tilt - self.prev_action[1]
-            else:
-                dpan, dtilt = 0.0, 0.0
-
-            if status:
-                self.prev_action = np.array([status.pan, status.tilt])
+            last_action = None
+            if status is not None and self.prev_status is not None:
+                last_action = np.array([status.pan - self.prev_status.pan,
+                                        status.tilt - self.prev_status.tilt])
 
             # Prepare model input
             frame_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
             frame_small = cv2.resize(frame_rgb, (64, 64))
             frame_norm = (frame_small.astype(np.float32) / 127.5 - 1.0)
             frame_tensor = torch.from_numpy(frame_norm).permute(2, 0, 1).unsqueeze(0).to(DEVICE)
-            action = torch.tensor([[dpan / 12.0, dtilt / 12.0]], dtype=torch.float32).to(DEVICE)
 
-            # Model inference
+            # Current frame: recon/masks/action-head. For x_pred we need an action;
+            # use zero here and show a separate LAGGED prediction below.
             with torch.no_grad():
-                out = self.model(frame_tensor, action)
+                out = self.model(frame_tensor, torch.zeros(1, 2, device=DEVICE))
 
-            x_pred = ((out.x_pred[0].clamp(-1, 1) + 1) / 2 * 255).cpu().numpy().astype(np.uint8).transpose(1, 2, 0)
+            # LAGGED CHECK: previous frame + action that produced current frame
+            # predicts the CURRENT frame. This matches the training pair
+            # (x_{t-1}, a_t) -> x_t and gives an honest one-step error.
+            if self.prev_frame_small is not None and last_action is not None:
+                a_check = torch.tensor([[last_action[0] / 12.0, last_action[1] / 12.0]],
+                                       dtype=torch.float32, device=DEVICE)
+                with torch.no_grad():
+                    check = self.model(self.prev_frame_small, a_check)
+                x_pred = ((check.x_pred[0].clamp(-1, 1) + 1) / 2 * 255).cpu().numpy().astype(np.uint8).transpose(1, 2, 0)
+                lagged_mse = ((x_pred.astype(np.float32) - frame_small.astype(np.float32)) ** 2).mean()
+            else:
+                x_pred = ((out.x_pred[0].clamp(-1, 1) + 1) / 2 * 255).cpu().numpy().astype(np.uint8).transpose(1, 2, 0)
+                lagged_mse = None
+
             x_recon = ((out.x_recon[0].clamp(-1, 1) + 1) / 2 * 255).cpu().numpy().astype(np.uint8).transpose(1, 2, 0)
             a_pred = out.a_pred[0].cpu().numpy() * 12.0
             masks = out.masks[0]
@@ -270,21 +280,24 @@ class LiveViewer:
 
             # Bottom-left: Action Analysis
             if self.custom_panels["action"]["enabled"]:
-                action_err = np.sqrt((dpan - a_pred[0])**2 + (dtilt - a_pred[1])**2)
-                action_color = COLOR_GREEN if action_err < 3 else COLOR_ORANGE if action_err < 6 else COLOR_RED
+                action_err = None
+                if last_action is not None and self.prev_a_pred is not None:
+                    action_err = float(np.sqrt((last_action[0] - self.prev_a_pred[0]) ** 2 +
+                                               (last_action[1] - self.prev_a_pred[1]) ** 2))
+                action_color = COLOR_GREEN if action_err is not None and action_err < 3 else COLOR_ORANGE if action_err is not None and action_err < 6 else COLOR_GRAY
 
                 lines_action = [
-                    ("ACTION PREDICTION", action_color),
-                    (f"TRUE:  pan={dpan:+5.1f}  tilt={dtilt:+5.1f}", COLOR_WHITE),
-                    (f"PRED:  pan={a_pred[0]:+5.1f}  tilt={a_pred[1]:+5.1f}", COLOR_CYAN),
-                    (f"ERROR: {action_err:.2f} deg", action_color),
+                    ("MOTOR / LAGGED", action_color),
+                    (f"LAST:  pan={0 if last_action is None else last_action[0]:+5.1f}  tilt={0 if last_action is None else last_action[1]:+5.1f}", COLOR_WHITE),
+                    (f"NEXT GUESS: pan={a_pred[0]:+5.1f}  tilt={a_pred[1]:+5.1f}", COLOR_CYAN),
+                    (f"LAST ERR: {'n/a' if action_err is None else f'{action_err:.2f} deg'}", action_color),
                 ]
                 draw_data_panel(display, 30, h - 190, 350, 160, "MOTOR", lines_action, action_color)
 
             # Bottom-center: Model confidence indicator
             if self.custom_panels["confidence"]["enabled"]:
-                pred_mse = ((x_pred.astype(np.float32) - frame_small.astype(np.float32))**2).mean()
-                confidence = max(0, 100 - pred_mse / 50)
+                pred_mse = lagged_mse
+                confidence = 0.0 if pred_mse is None else max(0.0, 100.0 - pred_mse / 50.0)
 
                 conf_x = w // 2 - 150
                 conf_y = h - 80
@@ -298,7 +311,7 @@ class LiveViewer:
                 bar_color = COLOR_GREEN if confidence > 70 else COLOR_ORANGE if confidence > 40 else COLOR_RED
                 cv2.rectangle(display, (conf_x, conf_y), (conf_x + fill_w, conf_y + conf_h), bar_color, -1, cv2.LINE_AA)
 
-                draw_text_with_bg(display, f"CONFIDENCE: {confidence:.1f}%", conf_x + 60, conf_y - 10, 0.5, bar_color, 2, 0.8)
+                draw_text_with_bg(display, f"LAGGED MSE: {'n/a' if pred_mse is None else f'{pred_mse:.1f}'}", conf_x + 60, conf_y - 10, 0.5, bar_color, 2, 0.8)
 
             # Bottom-right: Mini prediction preview
             if self.custom_panels["preview"]["enabled"]:
@@ -307,7 +320,7 @@ class LiveViewer:
                 px, py = w - preview_size - 30, h - preview_size - 30
                 display[py:py + preview_size, px:px + preview_size] = preview
                 draw_corner_brackets(display, px, py, preview_size, preview_size, 20, COLOR_BLUE, 2)
-                draw_text_with_bg(display, "NEXT FRAME", px + 10, py - 10, 0.4, COLOR_BLUE, 1, 0.8)
+                draw_text_with_bg(display, "LAGGED PRED", px + 10, py - 10, 0.4, COLOR_BLUE, 1, 0.8)
 
             # Status bar at bottom
             status_text = f"[P] PRED: {'ON' if show_pred else 'OFF'}  [M] MASK: {'ON' if show_masks else 'OFF'}  [F] FULLSCREEN  [Q] QUIT"
@@ -322,7 +335,9 @@ class LiveViewer:
                 self.fps_buffer.pop(0)
 
             frame_count += 1
-            self.prev_frame = frame_small
+            self.prev_frame_small = frame_small
+            self.prev_status = status
+            self.prev_a_pred = a_pred
 
             key = cv2.waitKey(1) & 0xFF
             if key == ord('q') or key == 27:  # Q or ESC
