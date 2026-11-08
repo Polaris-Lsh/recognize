@@ -1,0 +1,14 @@
+2026/11/07-10:47:08.735 bc3c Reusing MANIFEST D:\Dev\maybe-useful\_tools\grok-reader\edge-profile\Default\Local Storage\leveldb/MANIFEST-000001
+2026/11/07-10:47:08.736 bc3c Recovering log #7
+2026/11/07-10:47:08.741 bc3c Reusing old log D:\Dev\maybe-useful\_tools\grok-reader\edge-profile\Default\Local Storage\leveldb/000007.log 
+2026/11/07-10:47:32.548 bc3c Level-0 table #11: started
+2026/11/07-10:47:32.555 bc3c Level-0 table #11: 38196 bytes OK
+2026/11/07-10:47:32.557 bc3c Delete type=0 #7
+2026/11/07-10:47:32.557 f45c Compacting 4@0 + 0@1 files
+2026/11/07-10:47:32.564 f45c Generated table #12@0: 28 keys, 38379 bytes
+2026/11/07-10:47:32.564 f45c Compacted 4@0 + 0@1 files => 38379 bytes
+2026/11/07-10:47:32.565 f45c compacted to: files[ 0 1 0 0 0 0 0 ]
+2026/11/07-10:47:32.566 f45c Delete type=2 #3
+2026/11/07-10:47:32.566 f45c Delete type=2 #6
+2026/11/07-10:47:32.566 f45c Delete type=2 #8
+2026/11/07-10:47:32.566 f45c Delete type=2 #11
