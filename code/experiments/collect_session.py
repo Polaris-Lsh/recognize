@@ -196,8 +196,11 @@ def main() -> None:
     prev_pan = prev_tilt = None
 
     with HeadClient(args.port) as head:
+        init = head.read_latest()
+        cur_pan = init.pan if init is not None else 0.0
+        cur_tilt = init.tilt if init is not None else 0.0
         for step in range(args.steps):
-            pan, tilt = choose_pose(args.strategy, step, rng, counts, error_map, (prev_pan or 0.0, prev_tilt or 0.0), args.max_step)
+            pan, tilt = choose_pose(args.strategy, step, rng, counts, error_map, (cur_pan, cur_tilt), args.max_step)
             head.send_pose(pan, tilt)
             status = wait_for_pose(head, pan, tilt)
             time.sleep(args.settle)
@@ -214,6 +217,7 @@ def main() -> None:
             else:
                 dpan = settled.pan - prev_pan
                 dtilt = settled.tilt - prev_tilt
+            cur_pan, cur_tilt = settled.pan, settled.tilt
             prev_pan, prev_tilt = settled.pan, settled.tilt
             counts[bin_key(settled.pan, settled.tilt)] += 1
 

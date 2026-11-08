@@ -107,11 +107,17 @@ def load_splits(seed: int = SEED) -> dict:
     wardrobe = sorted([r for r in DATA.glob("train_random_*") if r.is_dir()])
     desk = sorted([r for r in DATA.glob("train_T6_desk_*") if r.is_dir()])
     extra_test = sorted([r for r in DATA.glob("test_*") if r.is_dir()])
+    extra_train = sorted([
+        r for r in DATA.glob("train_*")
+        if r.is_dir()
+        and not r.name.startswith("train_random_")
+        and not r.name.startswith("train_T6_desk_")
+    ])
     random.Random(seed).shuffle(wardrobe)
     n_test_same = max(1, int(len(wardrobe) * 0.12))
     n_val = max(1, int(len(wardrobe) * 0.16))
     n_train = len(wardrobe) - n_test_same - n_val
-    train_runs = wardrobe[:n_train]
+    train_runs = wardrobe[:n_train] + extra_train
     val_runs = wardrobe[n_train:n_train + n_val]
     test_same = wardrobe[n_train + n_val:]
     test_cross = desk + extra_test
@@ -121,6 +127,7 @@ def load_splits(seed: int = SEED) -> dict:
         "val": [r.name for r in val_runs],
         "test_same": [r.name for r in test_same],
         "test_cross": [r.name for r in test_cross],
+        "extra_train": [r.name for r in extra_train],
         "note": "run-level; test_* never used for training/tuning; action for pair uses row_t1",
     }
     (RESULTS / "splits.json").write_text(json.dumps(split, ensure_ascii=False, indent=2), encoding="utf-8")
