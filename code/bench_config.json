@@ -1,0 +1,26 @@
+{
+  "theme": {
+    "bg": [18, 20, 28],
+    "panel": [30, 34, 46],
+    "panel_border": [60, 68, 90],
+    "accent": [0, 210, 255],
+    "accent2": [255, 180, 60],
+    "text": [235, 238, 245],
+    "text_dim": [150, 158, 175],
+    "rec": [255, 70, 70],
+    "phase_visible": [40, 120, 200],
+    "phase_occluded": [230, 150, 40],
+    "phase_external": [200, 70, 90]
+  },
+  "layout": {
+    "side_panel": 360,
+    "timeline_h": 72,
+    "topbar_h": 46,
+    "fullscreen": true
+  },
+  "control": {
+    "step_deg": 2.0,
+    "step_deg_big": 10.0,
+    "fps": 2.0
+  }
+}

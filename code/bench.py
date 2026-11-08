@@ -1,21 +1,16 @@
-r"""Claire 实验台：手动设计与执行实验。
-
-你控制一切：什么时候转头、什么时候遮、什么时候移动物体。
-数据格式与现有分析管线兼容（frames/ + index.csv + events.csv + protocol.json）。
+r"""Claire 实验台 v2：全屏数据台，你设计实验、你控制时间线。
 
 运行：
   cd D:\Dev\maybe-useful\recognition
   $env:PYTHONPATH="code"
-  .venv\Scripts\python.exe code\bench.py --run-id my_exp_001 --place shelf --object pen
+  python code/bench.py --run-id my_exp_001 --place shelf --object pen
 
 按键：
-  A/D        pan ∓2°        Z/X   pan ∓10°
-  W/S        tilt ±2°       C/V   tilt ±10°
-  R          开始/停止录制（约 2 帧/秒）
-  1 / 2      标记 遮挡开始 / 遮挡结束
-  3 / 4      标记 移动物体开始 / 结束
-  0          自定义标记（记录到 events.csv）
-  ESC        退出并保存
+  A/D  pan±step   W/S  tilt±step   Z/X  pan±big   C/V  tilt±big
+  R    录制开/关   1/2  遮挡开始/结束   3/4  移物开始/结束   0  自定义标记
+  F    全屏切换    H    帮助/极简切换    ESC  退出保存
+
+外观/布局/速度全部在 code/bench_config.json 自定义。
 """
 from __future__ import annotations
 
@@ -27,41 +22,127 @@ from datetime import datetime
 from pathlib import Path
 
 import cv2
+import numpy as np
 
 from devices.head_client import HeadClient
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "experiments"
+CONFIG = ROOT / "code" / "bench_config.json"
+PAN_MIN, PAN_MAX, TILT_MIN, TILT_MAX = -40.0, 40.0, -20.0, 30.0
 
-PAN_MIN, PAN_MAX = -40.0, 40.0
-TILT_MIN, TILT_MAX = -20.0, 30.0
+# ---------- text (CJK via PIL) ----------
+try:
+    from PIL import Image, ImageDraw, ImageFont
+    _FONT = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc", 16)
+    _FONT_S = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc", 13)
+    _FONT_L = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc", 22)
+    _HAS_PIL = True
+except Exception:
+    _HAS_PIL = False
 
 
-def clamp(v: float, lo: float, hi: float) -> float:
-    return max(lo, min(hi, v))
+def put_text(img, text, xy, color, size="m", bold=False):
+    if _HAS_PIL:
+        pil = Image.fromarray(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+        d = ImageDraw.Draw(pil)
+        f = _FONT_L if size == "l" else _FONT_S if size == "s" else _FONT
+        d.text(xy, text, font=f, fill=tuple(color[::-1]))
+        return cv2.cvtColor(np.array(pil), cv2.COLOR_RGB2BGR)
+    cv2.putText(img, text, xy, cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 1, cv2.LINE_AA)
+    return img
 
 
-def draw_hud(img, state):
-    h, w = img.shape[:2]
-    lines = [
-        f"run: {state['run_id']}   {'REC' if state['recording'] else 'STOP'}   frames={state['frame_i']}",
-        f"pose: pan={state['pan']:+6.1f}  tilt={state['tilt']:+6.1f}   ({state['place']}/{state['object']})",
-        "keys: A/D,W/S=2deg  Z/X,C/V=10deg  R=record  1/2=cover  3/4=move  0=mark  ESC=quit",
+def panel(img, x, y, w, h, theme, title=None):
+    cv2.rectangle(img, (x, y), (x + w, y + h), tuple(theme["panel"]), -1)
+    cv2.rectangle(img, (x, y), (x + w, y + h), tuple(theme["panel_border"]), 1)
+    if title:
+        img = put_text(img, title, (x + 12, y + 8), tuple(theme["accent"]), "s")
+    return img
+
+
+def bar(img, x, y, w, h, frac, theme, color):
+    cv2.rectangle(img, (x, y), (x + w, y + h), tuple(theme["panel_border"]), -1)
+    fw = int(np.clip(frac, -1, 1) * (w // 2))
+    cx = x + w // 2
+    cv2.rectangle(img, (min(cx, cx + fw), y + 1), (max(cx, cx + fw), y + h - 1), tuple(color), -1)
+    cv2.line(img, (cx, y), (cx, y + h), tuple(theme["text_dim"]), 1)
+    return img
+
+
+def render(canvas, frame, state, cfg, show_help):
+    th = cfg["theme"]
+    lay = cfg["layout"]
+    W = canvas.shape[1]
+    top, side, tl_h = lay["topbar_h"], lay["side_panel"], lay["timeline_h"]
+    img = np.full_like(canvas, tuple(th["bg"]))
+
+    # top bar
+    cv2.rectangle(img, (0, 0), (W, top), tuple(th["panel"]), -1)
+    img = put_text(img, f"Claire 实验台   run={state['run_id']}", (14, 10), tuple(th["text"]), "l")
+    rec = "录制中" if state["recording"] else "待录制"
+    col = tuple(th["rec"]) if state["recording"] else tuple(th["text_dim"])
+    img = put_text(img, f"{rec}   帧 {state['frame_i']}   事件 {len(state['events'])}   {state['clock']}",
+                   (W - 470, 14), col, "m")
+
+    # video area
+    vx, vy = 8, top + 6
+    vw, vh = W - side - 24, canvas.shape[0] - top - tl_h - 18
+    f = cv2.resize(frame, (vw, vh))
+    img[vy:vy + vh, vx:vx + vw] = f
+    cv2.rectangle(img, (vx, vy), (vx + vw, vy + vh), tuple(th["panel_border"]), 1)
+    img = put_text(img, f"cam  pan {state['pan']:+.1f}°  tilt {state['tilt']:+.1f}°", (vx + 10, vy + 8), tuple(th["accent"]), "m")
+
+    # side panels
+    sx = W - side - 8
+    img = panel(img, sx, top + 6, side, 120, th, "位姿 POSE")
+    img = put_text(img, f"pan  {state['pan']:+7.2f}°", (sx + 14, top + 40), tuple(th["text"]), "m")
+    img = bar(img, sx + 14, top + 62, side - 28, 10, state["pan"] / 40.0, th, th["accent"])
+    img = put_text(img, f"tilt {state['tilt']:+7.2f}°", (sx + 14, top + 82), tuple(th["text"]), "m")
+    img = bar(img, sx + 14, top + 104, side - 28, 10, state["tilt"] / 30.0, th, th["accent2"])
+
+    img = panel(img, sx, top + 134, side, 110, th, "动作 ACTION（相邻帧角差）")
+    img = put_text(img, f"dpan  {state['dpan']:+6.2f}°", (sx + 14, top + 168), tuple(th["text"]), "m")
+    img = bar(img, sx + 14, top + 188, side - 28, 10, state["dpan"] / 12.0, th, th["accent"])
+    img = put_text(img, f"dtilt {state['dtilt']:+6.2f}°", (sx + 14, top + 208), tuple(th["text"]), "m")
+    img = bar(img, sx + 14, top + 226, side - 28, 10, state["dtilt"] / 12.0, th, th["accent2"])
+
+    img = panel(img, sx, top + 252, side, 108, th, "统计 STATS")
+    info = [
+        f"录制时长  {state['duration']}",
+        f"平均亮度  {state['brightness']:.0f}",
+        f"相机 FPS  {state['cam_fps']:.1f}",
+        f"目标物    {state['object']} @ {state['place']}",
     ]
-    y = 18
-    for ln in lines:
-        cv2.putText(img, ln, (8, y), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 0, 0), 3, cv2.LINE_AA)
-        cv2.putText(img, ln, (8, y), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 255, 255), 1, cv2.LINE_AA)
-        y += 18
-    # recent events, bottom-left
-    ev = state["events"][-5:]
-    y = h - 12 - 16 * len(ev)
-    for e in ev:
-        cv2.putText(img, e, (8, y), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (0, 0, 0), 3, cv2.LINE_AA)
-        cv2.putText(img, e, (8, y), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (255, 255, 255), 1, cv2.LINE_AA)
-        y += 16
-    if state["recording"]:
-        cv2.circle(img, (w - 20, 20), 8, (0, 0, 255), -1)
+    yy = top + 284
+    for t in info:
+        img = put_text(img, t, (sx + 14, yy), tuple(th["text_dim"]), "m")
+        yy += 18
+
+    img = panel(img, sx, top + 368, side, canvas.shape[0] - top - tl_h - 382, th, "事件 EVENTS")
+    yy = top + 400
+    for e in state["events"][-8:]:
+        img = put_text(img, e, (sx + 12, yy), tuple(th["text"]), "s")
+        yy += 16
+
+    # timeline
+    ty = canvas.shape[0] - tl_h
+    img = panel(img, 8, ty, W - 16, tl_h - 8, th, "时间线 TIMELINE（蓝=可见 橙=遮挡 红=外部运动）")
+    tw = W - 40
+    n = max(1, state["frame_i"])
+    for i, r in enumerate(state["row_phases"]):
+        c = {"occluded": th["phase_occluded"], "external_motion": th["phase_external"]}.get(r, th["phase_visible"])
+        x0 = 20 + int(i / n * tw)
+        x1 = 20 + int((i + 1) / n * tw)
+        cv2.rectangle(img, (x0, ty + 44), (max(x0 + 1, x1), ty + 56), tuple(c), -1)
+    for ev in state["event_marks"]:
+        x = 20 + int(ev[0] / n * tw)
+        cv2.line(img, (x, ty + 34), (x, ty + 60), tuple(th["accent"]), 2)
+        img = put_text(img, ev[1], (x + 3, ty + 20), tuple(th["accent2"]), "s")
+
+    if show_help:
+        helpbar = "A/D,W/S=±2°   Z/X,C/V=±10°   R=录制   1/2=遮挡   3/4=移物   0=标记   F=全屏   H=帮助   ESC=退出"
+        img = put_text(img, helpbar, (20, canvas.shape[0] - 18), tuple(th["text_dim"]), "s")
     return img
 
 
@@ -73,19 +154,26 @@ def main():
     ap.add_argument("--camera", type=int, default=1)
     ap.add_argument("--backend", choices=["dshow", "msmf", "any"], default="dshow")
     ap.add_argument("--port", default="COM4")
-    ap.add_argument("--fps", type=float, default=2.0)
     ap.add_argument("--note", default="")
+    ap.add_argument("--windowed", action="store_true", help="不用全屏")
     args = ap.parse_args()
+
+    cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
+    th = cfg["theme"]
+    step = cfg["control"]["step_deg"]
+    step_big = cfg["control"]["step_deg_big"]
+    fps_target = cfg["control"]["fps"]
+    fullscreen = cfg["layout"]["fullscreen"] and not args.windowed
 
     out = DATA / args.run_id
     if (out / "index.csv").exists():
         raise SystemExit(f"run already exists: {out}")
     (out / "frames").mkdir(parents=True, exist_ok=True)
     (out / "protocol.json").write_text(json.dumps({
-        "run_id": args.run_id, "experiment": "bench_manual",
+        "run_id": args.run_id, "experiment": "bench_v2",
         "place": args.place, "object": args.object, "note": args.note,
-        "fps": args.fps, "camera": args.camera, "backend": args.backend,
-        "created_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "fps": fps_target, "camera": args.camera, "backend": args.backend,
+        "config": cfg, "created_at": datetime.now().astimezone().isoformat(timespec="seconds"),
     }, ensure_ascii=False, indent=2), encoding="utf-8")
 
     cap = cv2.VideoCapture(args.camera, {"dshow": cv2.CAP_DSHOW, "msmf": cv2.CAP_MSMF, "any": cv2.CAP_ANY}[args.backend])
@@ -99,79 +187,97 @@ def main():
     state = {
         "run_id": args.run_id, "place": args.place, "object": args.object,
         "recording": False, "frame_i": 0, "pan": 0.0, "tilt": 0.0,
-        "events": [],
+        "dpan": 0.0, "dtilt": 0.0, "events": [], "event_marks": [],
+        "row_phases": [], "clock": "", "duration": "00:00",
+        "brightness": 0.0, "cam_fps": 0.0,
     }
-    rows, events = [], []
-    marks = {}
-    prev_pose = None
-    last_capture = 0.0
+    rows, events, marks = [], [], {}
+    prev_pose, last_capture, t_rec0 = None, 0.0, None
+    fps_est = []
+    win = "Claire bench"
+    cv2.namedWindow(win, cv2.WINDOW_NORMAL)
+    if fullscreen:
+        cv2.setWindowProperty(win, cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
 
     def log_event(label):
         idx = state["frame_i"] if state["recording"] else -1
         now = datetime.now().astimezone()
         events.append({"step": idx, "label": label, "wall_time": now.isoformat(timespec="seconds")})
-        state["events"].append(f"[{now.strftime('%H:%M:%S')}] {label} @frame {idx}")
+        if idx >= 0:
+            state["event_marks"].append((idx, label))
+        state["events"].append(f"{now.strftime('%H:%M:%S')}  {label} @帧{idx}")
         print(state["events"][-1], flush=True)
 
+    show_help = True
     print(__doc__)
     try:
         while True:
+            t0 = time.time()
             ok, frame = cap.read()
             if not ok:
                 break
+            fps_est.append(t0)
+            if len(fps_est) > 20:
+                fps_est.pop(0)
+            if len(fps_est) > 1:
+                state["cam_fps"] = (len(fps_est) - 1) / max(1e-6, fps_est[-1] - fps_est[0])
+            state["brightness"] = float(frame.mean())
+            state["clock"] = datetime.now().strftime("%H:%M:%S")
+
             st = head.read_latest()
             if st is not None:
+                state["dpan"] = st.pan - state["pan"] if prev_pose is not None else 0.0
+                state["dtilt"] = st.tilt - state["tilt"] if prev_pose is not None else 0.0
                 state["pan"], state["tilt"] = st.pan, st.tilt
+                prev_pose = (st.pan, st.tilt)
 
             now = time.time()
-            if state["recording"] and now - last_capture >= 1.0 / args.fps:
+            if state["recording"] and now - last_capture >= 1.0 / fps_target:
                 last_capture = now
+                if t_rec0 is None:
+                    t_rec0 = now
                 i = state["frame_i"]
                 fname = f"frames/{i:06d}.jpg"
                 cv2.imwrite(str(out / fname), frame)
                 wall = datetime.now().astimezone()
-                if prev_pose is None:
-                    dpan = dtilt = 0.0
-                else:
-                    dpan = state["pan"] - prev_pose[0]
-                    dtilt = state["tilt"] - prev_pose[1]
-                prev_pose = (state["pan"], state["tilt"])
                 rows.append({
-                    "run_id": args.run_id, "experiment": "bench_manual",
-                    "condition": "manual", "phase": "",
-                    "step": i, "wall_time": wall.isoformat(timespec="seconds"),
+                    "run_id": args.run_id, "experiment": "bench_v2", "condition": "manual",
+                    "phase": "", "step": i, "wall_time": wall.isoformat(timespec="seconds"),
                     "hour": f"{wall.hour + wall.minute / 60:.3f}",
                     "pan": f"{state['pan']:.3f}", "tilt": f"{state['tilt']:.3f}",
-                    "dpan": f"{dpan:.3f}", "dtilt": f"{dtilt:.3f}",
+                    "dpan": f"{state['dpan']:.3f}", "dtilt": f"{state['dtilt']:.3f}",
                     "file": fname, "place": args.place, "object": args.object,
                     "motion_source": "manual", "note": args.note,
                 })
+                state["row_phases"].append("visible")
                 state["frame_i"] += 1
+                state["duration"] = f"{int(now - t_rec0) // 60:02d}:{int(now - t_rec0) % 60:02d}"
 
-            disp = draw_hud(frame.copy(), state)
-            cv2.imshow("Claire bench", disp)
+            canvas = np.zeros((720, 1280, 3), np.uint8)
+            disp = render(canvas, frame, state, cfg, show_help)
+            cv2.imshow(win, disp)
             k = cv2.waitKey(20) & 0xFF
-            if k == 27:  # ESC
+            if k == 27:
                 break
             elif k == ord("r"):
                 state["recording"] = not state["recording"]
                 log_event("REC_START" if state["recording"] else "REC_STOP")
             elif k == ord("a"):
-                head.send_pose(clamp(state["pan"] - 2, PAN_MIN, PAN_MAX), state["tilt"])
+                head.send_pose(np.clip(state["pan"] - step, PAN_MIN, PAN_MAX), state["tilt"])
             elif k == ord("d"):
-                head.send_pose(clamp(state["pan"] + 2, PAN_MIN, PAN_MAX), state["tilt"])
+                head.send_pose(np.clip(state["pan"] + step, PAN_MIN, PAN_MAX), state["tilt"])
             elif k == ord("w"):
-                head.send_pose(state["pan"], clamp(state["tilt"] + 2, TILT_MIN, TILT_MAX))
+                head.send_pose(state["pan"], np.clip(state["tilt"] + step, TILT_MIN, TILT_MAX))
             elif k == ord("s"):
-                head.send_pose(state["pan"], clamp(state["tilt"] - 2, TILT_MIN, TILT_MAX))
+                head.send_pose(state["pan"], np.clip(state["tilt"] - step, TILT_MIN, TILT_MAX))
             elif k == ord("z"):
-                head.send_pose(clamp(state["pan"] - 10, PAN_MIN, PAN_MAX), state["tilt"])
+                head.send_pose(np.clip(state["pan"] - step_big, PAN_MIN, PAN_MAX), state["tilt"])
             elif k == ord("x"):
-                head.send_pose(clamp(state["pan"] + 10, PAN_MIN, PAN_MAX), state["tilt"])
+                head.send_pose(np.clip(state["pan"] + step_big, PAN_MIN, PAN_MAX), state["tilt"])
             elif k == ord("c"):
-                head.send_pose(state["pan"], clamp(state["tilt"] + 10, TILT_MIN, TILT_MAX))
+                head.send_pose(state["pan"], np.clip(state["tilt"] + step_big, TILT_MIN, TILT_MAX))
             elif k == ord("v"):
-                head.send_pose(state["pan"], clamp(state["tilt"] - 10, TILT_MIN, TILT_MAX))
+                head.send_pose(state["pan"], np.clip(state["tilt"] - step_big, TILT_MIN, TILT_MAX))
             elif k == ord("1"):
                 marks["cover_start"] = state["frame_i"]; log_event("COVER_START")
             elif k == ord("2"):
@@ -182,15 +288,20 @@ def main():
                 marks["move_end"] = state["frame_i"]; log_event("MOVE_END")
             elif k == ord("0"):
                 log_event("MARK")
+            elif k == ord("f"):
+                fullscreen = not fullscreen
+                cv2.setWindowProperty(win, cv2.WND_PROP_FULLSCREEN,
+                                      cv2.WINDOW_FULLSCREEN if fullscreen else cv2.WINDOW_NORMAL)
+            elif k == ord("h"):
+                show_help = not show_help
     finally:
-        # derive phase from marks
         cs, ce = marks.get("cover_start"), marks.get("cover_end")
         ms, me = marks.get("move_start"), marks.get("move_end")
         for r in rows:
             i = r["step"]
-            if cs is not None and (ce is None or i < ce) and i >= cs:
+            if cs is not None and i >= cs and (ce is None or i < ce):
                 r["phase"] = "occluded"
-            elif ms is not None and (me is None or i < me) and i >= ms:
+            elif ms is not None and i >= ms and (me is None or i < me):
                 r["phase"] = "external_motion"
             else:
                 r["phase"] = "visible"
