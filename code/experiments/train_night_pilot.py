@@ -66,8 +66,9 @@ def build_pairs(runs: list[dict]) -> list[tuple[str, str, float, float]]:
         rows = run["rows"]
         for i in range(len(rows) - 1):
             a, b = rows[i], rows[i + 1]
+            # pair t -> t+1 must use the action that produced t+1 (row b)
             pairs.append((str(run["dir"] / a["file"]), str(run["dir"] / b["file"]),
-                          float(a["dpan"]), float(a["dtilt"])))
+                          float(b["dpan"]), float(b["dtilt"])))
     return pairs
 
 

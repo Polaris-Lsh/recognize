@@ -52,7 +52,7 @@ artifacts/sessions/
 prototypes/**/node_modules/
 
 # 模型
-models/
+/models/
 weights/
 *.pt
 *.pth

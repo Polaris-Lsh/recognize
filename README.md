@@ -19,8 +19,8 @@ README.md   本页
 
 - 硬件：MF200 + 2× MG90S + ESP32-S3；相机 App 关闭后 MSMF 正常。
 - 夜间数据：**10,010 帧 / 125 chunk**（wardrobe，01:00–06:00，单地点/单时段）。
-- Pilot：A 动作预测成立（True 0.0111 vs None 0.0181，−38.7%；Shuffle 0.0511；copy 0.1495）。
-- Pilot：B 动作表征**不支持**（True probe 不优于 None）。
+- T6 修正时序并重训：val True 0.0547 vs Zero 0.0895（−38.8%），Shuffle 0.1193，Copy 0.1813；A 在 val 上成立。
+- B/分组**不支持**：mask 接近均匀；不能叫 Slot Attention/segmentation。
 - 结论：只是阶段 0 的 pilot；不能声称跨场景/时间泛化。
 - 架构 + Viewer 交给 Claude；本仓库只保留需求简报，不预写实现。
 
@@ -79,6 +79,8 @@ F5 选对应配置即可。运行前关闭 Windows Camera App，否则相机被�
 | `docs/03-报告与演示.md` | 报告叙事、现场互动、备用视频 |
 | `docs/04-论文与文献.md` | 论文骨架、文献地图 |
 | `docs/05-Claude-任务简报.md` | 给 Claude 的背景/需求/约束（不指定架构） |
+| `docs/06-Claude架构设计.md` | Claude 初稿（有审查修正横幅） |
+| `docs/07-修正方案.md` | pred/recon/action/mask 解释 + 时序修正 + 下一步 |
 | `hardware/README.md` | 硬件清单 + X1C 打印参数 |
 
 ## 边界

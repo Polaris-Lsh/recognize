@@ -57,8 +57,10 @@ class NightDataset(Dataset):
                 img_t = run_dir / row_t["file"]
                 img_t1 = run_dir / row_t1["file"]
                 if img_t.exists() and img_t1.exists():
-                    dpan = float(row_t["dpan"])
-                    dtilt = float(row_t["dtilt"])
+                    # IMPORTANT: dpan/dtilt on row_t is the action that produced
+                    # frame_t. The transition t -> t+1 must use row_t1's action.
+                    dpan = float(row_t1["dpan"])
+                    dtilt = float(row_t1["dtilt"])
                     self.pairs.append((str(img_t), str(img_t1), dpan, dtilt))
 
         if max_pairs:
@@ -98,10 +100,18 @@ def collate_fn(batch):
 
 def load_train_val_split(split_ratio: float = 0.8):
     """Load runs and split into train/val by run, never by frame."""
-    runs = sorted([r for r in DATA.glob("train_random_*") if r.is_dir()])
+    runs = sorted([r for r in DATA.glob("train_*") if r.is_dir()])
     random.shuffle(runs)
     n_train = int(len(runs) * split_ratio)
-    return runs[:n_train], runs[n_train:]
+    train_runs, val_runs = runs[:n_train], runs[n_train:]
+    split = {
+        "seed": SEED,
+        "train": [r.name for r in train_runs],
+        "val": [r.name for r in val_runs],
+        "note": "run-level split; action for pair (x_t,x_t1) comes from row_t1",
+    }
+    (RESULTS / "splits.json").write_text(json.dumps(split, ensure_ascii=False, indent=2), encoding="utf-8")
+    return train_runs, val_runs
 
 
 def train_epoch(model, train_loader, opt, device):
