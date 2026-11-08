@@ -21,9 +21,9 @@ README.md   本页
 - 夜间数据：**10,010 帧 / 125 chunk**（wardrobe，01:00–06:00，单地点/单时段）。
 - 同场景 test（wardrobe）：True 0.0219 vs Zero 0.0645，A 成立。
 - 同位置新 run（desk）：True 0.0565 vs Zero 0.0561，Copy 0.0288，A **未成立**；加同桌 train 后从 0.2374 降到 0.0565，覆盖有效但仍不如 copy。
-- 跨位置 test：仍是 desk 参考；真正的 bed/classroom 留出还没采。
+- bed 新位置 test：True 0.1747 vs Zero 0.1698，Copy 0.1423；A **失败**。
 - B/分组**不支持**：mask 接近均匀；不能叫 Slot Attention/segmentation。
-- 结论：动作条件预测是**位置/视角特定**的；不能声称跨位置泛化。
+- 结论：动作条件预测是**位置/视角特定**的；同场景成立，换视角/换位置失败。
 - 架构 + Viewer 交给 Claude；本仓库只保留需求简报，不预写实现。
 
 ## 快速开始
