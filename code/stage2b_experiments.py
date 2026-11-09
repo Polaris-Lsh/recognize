@@ -59,10 +59,10 @@ def pose_matched(rows, target_p, target_t, win=20):
 
 def exp_violation(model):
     """E2.1b synthetic violation: pre(occl) -> occluded(occl) -> reveal variants."""
-    of, oa, op = load_run("e21_occlusion_001")
+    of, oa, op = load_run("e21b_consistent_002")
     ef, ea, ep = load_run("e21_external_001")
     # segment slices in frame indices
-    orows = list(csv.DictReader((DATA / "e21_occlusion_001" / "index.csv").open(encoding="utf-8")))
+    orows = list(csv.DictReader((DATA / "e21b_consistent_002" / "index.csv").open(encoding="utf-8")))
     erows = list(csv.DictReader((DATA / "e21_external_001" / "index.csv").open(encoding="utf-8")))
     pre = slice(80, 100)
     occ = slice(100, 130)
@@ -98,7 +98,7 @@ def exp_violation(model):
 def exp_self_external(model):
     """E2.2: dyn error ||h_t - z_{t+1}|| — self motion should be predictable via action."""
     res = {}
-    for name in ["e21_self_002", "e21_external_001", "e21_handheld_001", "e21_occlusion_001"]:
+    for name in ["e21_self_002", "e21_external_001", "e21_handheld_001", "e21b_consistent_002"]:
         frames, actions, phases = load_run(name)
         h, recon, z = rollout(model, frames, actions)
         err = ((h[:-1] - z[1:]) ** 2).mean(1).numpy()
@@ -121,7 +121,7 @@ def exp_structure(model):
     from sklearn.neighbors import KNeighborsClassifier
     feats, labels_z, labels_h = [], [], []
     z_all, h_all, cond_all, phase_all = [], [], [], []
-    for name in ["e21_self_002", "e21_external_001", "e21_handheld_001", "e21_occlusion_001"]:
+    for name in ["e21_self_002", "e21_external_001", "e21_handheld_001", "e21b_consistent_002"]:
         frames, actions, phases = load_run(name)
         h, recon, z = rollout(model, frames, actions)
         z_all.append(z.numpy()); h_all.append(h.numpy())
@@ -175,7 +175,7 @@ def exp_timescale(model):
         return n
 
     # deviation vs occlusion length (synthetic: use occlusion run windows)
-    of, oa, op = load_run("e21_occlusion_001")
+    of, oa, op = load_run("e21b_consistent_002")
     h, recon, z = rollout(model, of, oa)
     ref_h = h[:100].mean(0); ref_z = z[:100].mean(0)
     lengths = {}

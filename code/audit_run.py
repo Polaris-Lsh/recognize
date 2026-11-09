@@ -6,7 +6,7 @@ as an action-conditioned A test.
 
 Run:
   $env:PYTHONPATH="code"
-  .venv\\Scripts\\python.exe code/audit_run.py data/experiments/test_bed_001
+  .venv\\Scripts\\python.exe code/audit_run.py data/experiments/A5
 """
 from __future__ import annotations
 

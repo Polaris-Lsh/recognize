@@ -215,7 +215,7 @@ def main() -> None:
     ap.add_argument("--gated", action="store_true", help="protect state from hard-to-reconstruct input")
     args = ap.parse_args()
     train_runs = ["e21_self_002", "e21_external_001", "e21_handheld_001"]
-    test_run = "e21_occlusion_001"
+    test_run = "e21b_consistent_002"
     ckpt = OUT / (("temporal_world_gated_v2.pt") if args.gated else ("temporal_world_v2.pt"))
     model = TemporalWorld(gated=args.gated).to(DEVICE)
     if args.eval:

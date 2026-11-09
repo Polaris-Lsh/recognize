@@ -219,7 +219,7 @@ def eval_epoch(model, val_loader, device):
 def smoke_test():
     """Quick 10-step smoke test with one run."""
     print("[SMOKE] Loading data...")
-    runs = sorted([r for r in DATA.glob("smoke_*") if r.is_dir()])[:1]
+    runs = sorted([r for r in DATA.glob("train_random_*") if r.is_dir()])[:1]
     if not runs:
         print("  No smoke runs found; skipping")
         return
