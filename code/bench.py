@@ -98,7 +98,7 @@ def render(canvas, frame, state, cfg, show_help):
     img = np.full_like(canvas, tuple(th["bg"]))
 
     cv2.rectangle(img, (0, 0), (W, top), tuple(th["panel"]), -1)
-    img = put_text(img, f"Claire 实验台 v4  [{state['proto']}类]  第{state['run_seq']}轮", (14, 10), tuple(th["text"]), "l")
+    img = put_text(img, f"Claire 实验台 v4  [{state['proto']}类]  {state['done'].get(state['proto'],0)}/{args.target}轮", (14, 10), tuple(th["text"]), "l")
     rec = "实验进行中" if state["recording"] else ("暂停" if state["paused"] else "按 R 开始")
     col = tuple(th["rec"]) if state["recording"] else tuple(th["text_dim"])
     img = put_text(img, f"{rec}   帧 {state['frame_i']}   {state['clock']}   [Ctrl+S 保存]", (W - 520, 14), col, "m")
@@ -200,6 +200,7 @@ def main():
     ap.add_argument("--note", default="")
     ap.add_argument("--fps", type=float, default=2.0)
     ap.add_argument("--start-num", type=int, default=1)
+    ap.add_argument("--target", type=int, default=8, help="每类目标轮数（仅显示进度）")
     ap.add_argument("--windowed", action="store_true")
     args = ap.parse_args()
 
@@ -221,7 +222,7 @@ def main():
              "pan": 0.0, "tilt": 0.0, "dpan": 0.0, "dtilt": 0.0, "events": [], "event_marks": [],
              "row_phases": [], "clock": "", "brightness": 0.0, "cam_fps": 0.0,
              "place": args.place, "object": args.object, "run_seq": 1,
-             "guide_text": "", "guide_last": False, "guide_idx": -1}
+             "guide_text": "", "guide_last": False, "guide_idx": -1, "done": {}}
     rows, events, marks = [], [], {}
     prev_pose, last_capture = None, 0.0
     t_rec0 = [None]
@@ -253,7 +254,10 @@ def main():
         rid, n = next_id(args.protocol, auto_n[0])
         if save_run(state, rows, events, marks, args, cfg, rid):
             auto_n[0] = n + 1
+            state["done"][args.protocol] = state["done"].get(args.protocol, 0) + 1
             state["run_seq"] += 1
+            if state["done"][args.protocol] >= args.target:
+                print(f"[TARGET] {args.protocol} 类已够 {args.target} 轮，可按 O 切换下一类")
             reset_buffer()
             print(f"[NEXT] 下一轮 ID 将是 {args.protocol}{auto_n[0]}")
 
