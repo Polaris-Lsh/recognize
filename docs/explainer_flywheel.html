@@ -2,111 +2,146 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Claire · 理解飞轮原理</title>
+<title>Claire · 理解机器（统一飞轮）</title>
 <style>
-  :root{--bg:#0e1016;--panel:#171a22;--border:#2a2f3d;--accent:#00d2ff;--accent2:#ffb43c;--text:#e8ecf4;--dim:#969eb3;--green:#3ddc97;--red:#ff6b6b}
+  :root{--bg:#0e1016;--panel:#171a22;--border:#2a2f3d;--accent:#00d2ff;--accent2:#ffb43c;--text:#e8ecf4;--dim:#969eb3;--green:#3ddc97;--red:#ff6b6b;--purple:#c792ea}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--bg);color:var(--text);font-family:"Microsoft YaHei",system-ui,sans-serif;line-height:1.75;padding:40px 6vw 80px}
   h1{font-size:30px;margin-bottom:6px}
-  h2{font-size:21px;margin:44px 0 14px;color:var(--accent);border-left:4px solid var(--accent);padding-left:12px}
-  h3{font-size:16px;margin:18px 0 8px;color:var(--accent2)}
+  h2{font-size:21px;margin:46px 0 14px;color:var(--accent);border-left:4px solid var(--accent);padding-left:12px}
+  h3{font-size:16px;margin:16px 0 8px;color:var(--accent2)}
   .sub{color:var(--dim);margin-bottom:28px;font-size:14px}
   .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin:14px 0}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-  .loop{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--panel)}
-  .loop .n{display:inline-block;background:var(--accent);color:#062;font-weight:700;border-radius:8px;padding:2px 12px;font-size:13px;margin-bottom:8px}
-  .loop.l1 .n{background:var(--accent2)}.loop.l2 .n{background:var(--green)}.loop.l3 .n{background:#c792ea}.loop.l4 .n{background:var(--red)}
   .flow{font-family:Consolas,monospace;font-size:13.5px;color:var(--dim);margin:8px 0}
   .flow b{color:var(--text)}
-  .pill{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:2px 12px;font-size:12.5px;color:var(--dim);margin:3px 4px 3px 0}
-  .ok{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}.warn{color:var(--accent2);font-weight:700}
+  .quote{border-left:3px solid var(--accent2);padding:10px 16px;background:#1a1d26;color:var(--dim);margin:12px 0;font-size:14px}
+  .small{font-size:12.5px;color:var(--dim)}
   table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
   th,td{border:1px solid var(--border);padding:8px 10px;text-align:left}
   th{background:#1c2029;color:var(--accent)}
-  .quote{border-left:3px solid var(--accent2);padding:10px 16px;background:#1a1d26;color:var(--dim);margin:12px 0;font-size:14px}
-  .small{font-size:12.5px;color:var(--dim)}
+  .ok{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}
+  .eq{background:#10131b;border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-family:Consolas,monospace;font-size:15px;color:var(--accent);text-align:center;margin:14px 0}
+  svg text{font-family:"Microsoft YaHei",sans-serif}
 </style>
 </head>
 <body>
 
-<h1>让“理解”自己长出来：飞轮原理</h1>
-<div class="sub">Claire · 2026-11-09 · 具身优先 / 涌现优先 / 先设计后跑</div>
+<h1>一台机器，不是五个环：理解的统一飞轮</h1>
+<div class="sub">Claire · 2026-11-09 · 具身优先 / 涌现优先 / 一个原语贯穿全部时间尺度</div>
 
 <div class="card">
-  <h3>纲领（我们的原生主张）</h3>
-  <div class="quote">先找出视觉领域<b>不需要被显式编码、能自发涌现</b>的能力；她拥有这些能力之后，再赋予语义，最终得到原生视觉。</div>
-  结构化表征应当是<b>训练的副产品</b>，不是搭进去的零件：
-  <div>
-    <span class="pill">物体绑定（DINOv2）= 特定训练的副产品</span>
-    <span class="pill">类人凝视（ViT）= 副产品</span>
-    <span class="pill">语言符号化 = 后置语义</span>
-    <span class="pill">自发分割 / 相变 = 涌现目标</span>
-    <span class="pill">具身 = 我们独有的变量</span>
-  </div>
+  <h3>纲领</h3>
+  <div class="quote">先找出<b>不需要被显式编码、能自发涌现</b>的能力；拥有之后再赋予语义，最终得到原生视觉。结构化表征是训练的<b>副产品</b>，不是零件。</div>
+  具身是我们独有的变量：真实的头能<b>自己制造</b>遮挡–重现事件——iSEE 明说没做的那一格。
 </div>
 
-<h2>为什么是具身：我们和别人不一样的那一格</h2>
+<h2>设计原则：像 transformer 那样精妙</h2>
 <div class="grid">
-  <div class="card"><b>别人（iSEE / SOTA）</b><br><span class="small">被动等视频里出现遮挡；DINOv2 预训练特征；合成数据为主</span></div>
-  <div class="card"><b>我们</b><br><span class="small">真实的头能<b>自己制造</b>遮挡–重现事件；自运动有测量；经验自己挣；零预训练</span></div>
-</div>
-<div class="quote">别人研究“看到遮挡后会怎样”；我们研究“<b>自己去制造遮挡的系统，能不能长出恒存</b>”。这是 iSEE 明说没做的。</div>
-
-<h2>飞轮五环</h2>
-<div class="grid">
-  <div class="loop"><div class="n">环0 预测</div><div class="flow">看 → 编码 <b>z</b> → 状态 <b>h</b> → 预测 → 误差学习</div><span class="small">已实现。产出“知道”，不产出“预期”（11/8 证明）。</span></div>
-  <div class="loop l1"><div class="n">环1 预期</div><div class="flow"><b>信念默认保持</b>；更新要证据；变化先归因：“我动 / 被挡 / 世界动”</div><span class="small">“被挡”→解释掉误差，信念不动。<b>预期诞生于此；惊讶才有来源。</b></span></div>
-  <div class="loop l2"><div class="n">环2 主动看</div><div class="flow">误差高 → 转去看　·　持有未验证 → 去窥视　·　学习快处优先</div><span class="small">婴儿“violation → 看更久”的物理形态。具身在这里发力。</span></div>
-  <div class="loop l3"><div class="n">环3 重现课程</div><div class="flow">自己转头 → 东西进出视野 → <b>重现处 = 免费标签</b></div><span class="small">Gibson 原理；iSEE 的监督来源，我们能主动生产。</span></div>
-  <div class="loop l4"><div class="n">环4 能力记分</div><div class="flow">VoE 笔测试 · 恒存 · 事件编码 · 跨 run 泛化</div><span class="small">每级能力一张卡；“理解长了多少”可量化。</span></div>
+  <div class="card"><b>Transformer 的精妙</b><br><span class="small">一个原语（注意力 QK→V）在每一层重复；残差流贯穿；没有模块握手——所有能力从同一条计算路径里长出来。</span></div>
+  <div class="card"><b>我们的机器</b><br><span class="small">一个原语（<b>归因化的信念修正</b>）在每个时间尺度重复；自由能贯穿；感知与动作是同一梯度的两端——没有独立的“探索模块”和“记忆模块”。</span></div>
 </div>
 
-<h2>iSEE 给我们的三条原则（搬原则，不搬槽位）</h2>
+<div class="eq">B<sub>t+1</sub> = B<sub>t</sub> + g(c<sub>t</sub>) ⊙ Correct(e<sub>t</sub>)　　e<sub>t</sub> = Obs − Predict(B<sub>t</sub>, a<sub>t</sub>)　　c<sub>t</sub> = ArgCause{自我 / 遮挡 / 世界}</div>
+<div class="eq">a<sub>t+1</sub> = argmin<sub>a</sub> E[ 自由能F ]　　（同一 F：动作与感知同源）</div>
+
+<h2>机器全图</h2>
+<div class="card" style="text-align:center">
+<svg viewBox="0 0 680 420" width="100%">
+  <!-- center objective -->
+  <circle cx="340" cy="210" r="58" fill="#10131b" stroke="#00d2ff" stroke-width="2"/>
+  <text x="340" y="204" fill="#e8ecf4" font-size="15" text-anchor="middle">自由能 F</text>
+  <text x="340" y="224" fill="#969eb3" font-size="11" text-anchor="middle">预测误差（唯一目标）</text>
+  <!-- nodes -->
+  <g stroke="#2a2f3d" stroke-width="1.5">
+    <rect x="270" y="30" width="140" height="56" rx="10" fill="#171a22" stroke="#00d2ff"/>
+    <rect x="500" y="182" width="150" height="56" rx="10" fill="#171a22" stroke="#3ddc97"/>
+    <rect x="260" y="334" width="160" height="56" rx="10" fill="#171a22" stroke="#ffb43c"/>
+    <rect x="30" y="182" width="150" height="56" rx="10" fill="#171a22" stroke="#c792ea"/>
+  </g>
+  <text x="340" y="54" fill="#e8ecf4" font-size="14" text-anchor="middle">信念 B（物体级 what/where）</text>
+  <text x="340" y="72" fill="#969eb3" font-size="11" text-anchor="middle">默认保持 · 更新需证据</text>
+  <text x="575" y="206" fill="#e8ecf4" font-size="14" text-anchor="middle">预测 + 动作 a</text>
+  <text x="575" y="224" fill="#969eb3" font-size="11" text-anchor="middle">同一 F 的梯度端</text>
+  <text x="340" y="358" fill="#e8ecf4" font-size="14" text-anchor="middle">误差 e → 归因核 c</text>
+  <text x="340" y="376" fill="#969eb3" font-size="11" text-anchor="middle">自我 / 遮挡 / 世界——机器的心脏</text>
+  <text x="105" y="206" fill="#e8ecf4" font-size="14" text-anchor="middle">门控修正 g(c)⊙Correct</text>
+  <text x="105" y="224" fill="#969eb3" font-size="11" text-anchor="middle">遮挡=冻结；世界变=惊讶</text>
+  <!-- arrows around -->
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#888"/></marker></defs>
+  <path d="M410 58 Q480 80 540 182" fill="none" stroke="#666" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M575 238 Q500 320 430 344" fill="none" stroke="#666" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M250 362 Q140 330 115 238" fill="none" stroke="#666" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M105 182 Q180 80 268 58" fill="none" stroke="#666" stroke-width="1.6" marker-end="url(#arr)"/>
+  <!-- outer timescale ring -->
+  <ellipse cx="340" cy="210" rx="310" ry="185" fill="none" stroke="#2a2f3d" stroke-width="1" stroke-dasharray="4 6"/>
+  <text x="340" y="20" fill="#969eb3" font-size="11" text-anchor="middle">同一原语 · 四个时间尺度：帧级修正 → 事件级保持/释放 → 课程级选题 → 发展级能力</text>
+</svg>
+</div>
+<div class="quote">四个“环”不是四个模块——是<b>同一个修正原语</b>在四个时间尺度上的重复。就像 attention 既做局部也做全局：这里<b>归因化修正</b>既做逐帧更新，也做“该看哪里”的选择（动作是同一目标的另一端）。</div>
+
+<h2>为什么这样才是“极其精妙的闭环”</h2>
 <table>
-  <tr><th>原则</th><th>机制</th><th>我们要的版本</th></tr>
-  <tr><td>证据门控</td><td>注意力 ÷ 自身历史最大值；掉了=被挡→冻结</td><td>信念默认保持；证据消失≠物体消失</td></tr>
-  <tr><td>what/where 分离</td><td>外观冻结供重识别；位置继续走</td><td>原则保留；表示不固定成离散槽位</td></tr>
-  <tr><td>重现监督</td><td>重现处当唯一训练信号（Gibson）</td><td>由环3 主动生产重现事件</td></tr>
+  <tr><th>老图（五个环）的问题</th><th>统一机器的解法</th></tr>
+  <tr><td>环之间需要“交流协议”</td><td>只有一个状态 B、一个目标 F、一个原语 Correct——无协议</td></tr>
+  <tr><td>主动看是独立策略模块</td><td>动作 = 同一 F 对动作求梯度；验证冻结信念也是降低 F</td></tr>
+  <tr><td>重现课程是外挂数据源</td><td>重现事件由 a 产生、由 c 解释、修正 B——同一数据通路</td></tr>
+  <tr><td>能力记分在系统之外</td><td>惊讶就是修正幅度本身——记分牌读的是机器内部同一条信号</td></tr>
 </table>
-<div class="small">iSEE 突破：86% 重识别（基线 32%）。局限：槽位补丁、DINOv2 预训练、被动视频。我们取其“学习结构”，弃其“预制表征”。</div>
 
-<h2>甲路线：环1 机制验证（11/9 实测）</h2>
+<h2>一个事件，一条流水线（以“手遮笔”为例）</h2>
+<div class="card" style="text-align:center">
+<svg viewBox="0 0 680 200" width="100%">
+  <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#888"/></marker></defs>
+  <rect x="10" y="70" width="120" height="60" rx="10" fill="#171a22" stroke="#888"/>
+  <text x="70" y="96" fill="#e8ecf4" font-size="13" text-anchor="middle">手遮住笔</text>
+  <text x="70" y="114" fill="#969eb3" font-size="10.5" text-anchor="middle">事件发生</text>
+  <path d="M130 100 L168 100" stroke="#666" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <rect x="170" y="70" width="130" height="60" rx="10" fill="#171a22" stroke="#00d2ff"/>
+  <text x="235" y="96" fill="#e8ecf4" font-size="13" text-anchor="middle">归因 c</text>
+  <text x="235" y="114" fill="#969eb3" font-size="10.5" text-anchor="middle">“被挡了”（不是消失）</text>
+  <path d="M300 100 L338 100" stroke="#666" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <rect x="340" y="20" width="130" height="52" rx="10" fill="#171a22" stroke="#c792ea"/>
+  <text x="405" y="42" fill="#e8ecf4" font-size="12" text-anchor="middle">修正被冻结</text>
+  <text x="405" y="59" fill="#969eb3" font-size="10" text-anchor="middle">信念保持（恒存）</text>
+  <rect x="340" y="74" width="130" height="52" rx="10" fill="#171a22" stroke="#3ddc97"/>
+  <text x="405" y="96" fill="#e8ecf4" font-size="12" text-anchor="middle">物体掩码涌现</text>
+  <text x="405" y="113" fill="#969eb3" font-size="10" text-anchor="middle">变化区=物体区（无标签）</text>
+  <rect x="340" y="128" width="130" height="52" rx="10" fill="#171a22" stroke="#ffb43c"/>
+  <text x="405" y="150" fill="#e8ecf4" font-size="12" text-anchor="middle">动作 a 选“去窥视”</text>
+  <text x="405" y="167" fill="#969eb3" font-size="10" text-anchor="middle">验证冻结信念（降 F）</text>
+  <path d="M470 46 L520 70" stroke="#666" stroke-width="1.4" marker-end="url(#arr2)"/>
+  <path d="M470 100 L520 100" stroke="#666" stroke-width="1.4" marker-end="url(#arr2)"/>
+  <path d="M470 154 L520 130" stroke="#666" stroke-width="1.4" marker-end="url(#arr2)"/>
+  <rect x="520" y="70" width="150" height="60" rx="10" fill="#171a22" stroke="#00d2ff"/>
+  <text x="595" y="96" fill="#e8ecf4" font-size="12.5" text-anchor="middle">同一条信号</text>
+  <text x="595" y="114" fill="#969eb3" font-size="10.5" text-anchor="middle">恒存/惊讶/课程/物体发现</text>
+</svg>
+</div>
+<div class="quote">一个遮挡事件 → 一个归因 → 三路输出全部来自同一状态 B。<b>没有模块握手。</b>这就是“变压器式”的耦合：分的是时间尺度，不是系统。</div>
+
+<h2>甲路线 · 第二步实测（11/9）：物体加权信念</h2>
 <div class="card">
-  <h3>只改一个变量：遮挡期信念冻不冻结</h3>
-  <div class="flow"><b>EHB</b>：信念冻结到遮挡前 → 揭幕时“惊讶”＝与冻结信念的差异</div>
-  <div class="flow"><b>EMA 对照</b>：信念一直被输入缓慢覆写（无预期）</div>
-  <h3 style="margin-top:14px">预注册预测</h3>
-  <div class="flow">揭幕惊讶：violation（笔没了）&gt; consistent（笔回来）；且 EHB 差距 &gt; EMA 差距</div>
-  <h3>结果</h3>
+  <h3>机制（涌现、无标签、具身）</h3>
+  <div class="flow">ECC 补偿自运动（具身）→ 遮挡改变的像素 = <b>事件涌现的物体掩码</b> → 信念=掩码区遮前内容 → 惊讶=背景配平的揭幕失配</div>
+  <h3>结果（3 vs 3）</h3>
   <table>
-    <tr><th>机制</th><th>consistent</th><th>violation</th><th>预测</th></tr>
-    <tr><td>EHB（冻结）</td><td>0.18</td><td>0.04</td><td class="no">失败</td></tr>
-    <tr><td>EMA（漂移）</td><td>0.53</td><td>0.45</td><td class="no">失败</td></tr>
+    <tr><th>度量</th><th>consistent</th><th>violation</th><th>方向</th></tr>
+    <tr><td>松掩码（top25%）配平失配</td><td>0.246</td><td>0.219</td><td class="no">反</td></tr>
+    <tr><td>紧掩码（top10%）配平失配</td><td>~0.22</td><td>~0.25</td><td class="ok">正（弱）</td></tr>
+    <tr><td>紧掩码内容匹配 NCC</td><td>0.612</td><td>0.569</td><td class="ok">正（violation 匹配更差）</td></tr>
   </table>
-  <div class="quote">失败方式有信息：信念是<b>整场景编码</b>——笔只占画面一小块，“笔没了”对 z 的扰动不如相机转 2°。信号被位姿淹没。</div>
-  <h3>因此下一版必须</h3>
-  <div class="flow">信念绑定到<b>物体级证据</b>（笔自己的外观/位置），而不是整幅画</div>
-  <div class="flow">物体加权从<b>运动/注意</b>里自己长出来——不画框、不给标签（涌现纲领）</div>
-  <div class="flow">这正好把环1（预期）和环3（重现课程）接上：<b>自我制造的重现事件同时提供物体发现与恒存监督</b></div>
+  <div class="quote">掩码涌现是<b>成功的</b>（事件区变化 35 ≫ 背景 18，方向正确）；但效应量在噪声级（n=3，run 间波动 ±0.15）。三种度量收敛的诊断：<b>信念必须位置特异、由学习而来</b>——像素级区域均值分辨率不够。这也符合纲领：物体表征应是训练的副产品。</div>
 </div>
 
-<h2>生长阶梯（每级一张能力卡）</h2>
+<h2>下一步（甲 · 第三步）</h2>
 <div class="card">
-  <div class="flow">
-    <b>L0</b> 时序连续（已有）→ <b>L1</b> 恒存（预期被挡物仍在）→ <b>L2</b> 惊讶（VoE：笔没了反应更大）
-    → <b>L3</b> 分组（一起动的是一伙）→ <b>L4</b> 归因（我动/被挡/世界动）→ <b>L5</b> 时空规律 → <b>L6</b> 好奇（主动找不懂）
-  </div>
+  <div class="flow">1. <b>更强的操纵</b>：笔完全移出区域 vs 原样返回（消除“滑到旁边”的模糊）</div>
+  <div class="flow">2. <b>位置特异信念</b>：学出来的物体描述子（运动/重现自监督），替代区域像素均值</div>
+  <div class="flow">3. <b>加大功效</b>：每条件 ≥8 对（功效分析：效应 0.05、σ≈0.15 时 n=3 检出率不足）</div>
+  <div class="flow">记分牌不变、预注册不变：揭幕惊讶 violation &gt; consistent</div>
 </div>
 
-<h2>点火实验（设计已锁定）</h2>
-<div class="card">
-  <div class="flow"><b>飞轮组</b>：误差驱动转头 + 自产遮挡课程 + 物体级信念</div>
-  <div class="flow"><b>放养组</b>：同样数据量，随机转头</div>
-  <div class="flow"><b>记分牌</b>：VoE 笔测试——violation 揭幕惊讶 &gt; consistent（预注册）</div>
-  <div class="flow"><b>判定</b>：飞轮组出现惊讶、放养组没有 → 飞轮成立</div>
-  <div class="quote">不放她盲跑。每个环先被单独验证（像今晚这样），再联动。失败也算结果——写进能力卡。</div>
-</div>
-
-<div class="small" style="margin-top:32px">数据与代码：data/results/E2.1/loop1_ehb.json · code/loop1_expectation.py · docs/15-飞轮设计.md</div>
+<div class="small" style="margin-top:30px">证据：data/results/E2.1/loop1_object_belief.json · loop1_ehb.json · docs/15-飞轮设计.md</div>
 </body>
 </html>
