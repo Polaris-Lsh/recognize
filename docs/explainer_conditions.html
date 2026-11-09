@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8"><title>Claire · 像人一样看的三个条件</title>
+<style>
+  :root{--bg:#0e1016;--panel:#171a22;--border:#2a2f3d;--accent:#00d2ff;--accent2:#ffb43c;--text:#e8ecf4;--dim:#969eb3;--green:#3ddc97;--red:#ff6b6b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:"Microsoft YaHei",sans-serif;line-height:1.8;padding:40px 6vw 80px}
+  h1{font-size:28px;margin-bottom:6px}h2{font-size:20px;margin:40px 0 12px;color:var(--accent);border-left:4px solid var(--accent);padding-left:12px}
+  .sub{color:var(--dim);margin-bottom:26px;font-size:14px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin:12px 0}
+  .quote{border-left:3px solid var(--accent2);padding:10px 16px;background:#1a1d26;color:var(--dim);margin:12px 0;font-size:14.5px}
+  .ok{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .flow{font-family:Consolas,monospace;font-size:14px;color:var(--dim);margin:6px 0}
+  .flow b{color:var(--text)}
+  .small{font-size:12.5px;color:var(--dim)}
+  svg text{font-family:"Microsoft YaHei",sans-serif}
+</style>
+</head>
+<body>
+<h1>像人一样看世界，需要哪三个条件</h1>
+<div class="sub">2026-11-09 · 书豪定调 · 本页=基础设施设计</div>
+
+<div class="grid">
+  <div class="card"><b>① 主动改变感官输入</b><br><span class="small">被动图像流永远分不清“世界变了”还是“我动了”。<br><span class="ok">已完成</span>：两轴云台 + MF200 + 可测自运动（dpan/dtilt）= 身体。</span></div>
+  <div class="card"><b>② 持续闭环的经验流</b><br><span class="small">在时间中存在，看到自己的行动如何改变视觉，积累因果经验。理解=“如果我这样做，接下来会看到什么”。<br><span class="no">缺口</span>：我们一直是“采 episode”，不是“活着”。</span></div>
+  <div class="card"><b>③ 与任务无关的内在驱力</b><br><span class="small">没有内在驱力只有表面统计；人类标签/外部奖励会污染原生感知。<br><span class="no">缺口</span>：M1 之前模型全是任务训练，没有发动机。</span></div>
+</div>
+
+<h2>为什么后两点是硬性基础设施（不是模型细节）</h2>
+<div class="quote">模型再巧，没有“活着”的循环就没有因果经验；没有内在驱力，循环就只是一台录像机。
+<b>所以必须先有运行时，再谈涌现。</b>之前的失败（只知道不惊讶、手调阈值四连败）都是缺基础设施的下游症状。</div>
+
+<h2>基础设施：一台持续运行的“生命机”</h2>
+<div class="card" style="text-align:center">
+<svg viewBox="0 0 680 300" width="100%">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#777"/></marker></defs>
+  <rect x="240" y="16" width="200" height="56" rx="10" fill="#171a22" stroke="#00d2ff"/>
+  <text x="340" y="40" fill="#e8ecf4" font-size="14" text-anchor="middle">信念 B（世界状态）</text>
+  <text x="340" y="60" fill="#969eb3" font-size="11" text-anchor="middle">what/where · 持续不清零</text>
+  <path d="M440 44 Q560 44 575 92" fill="none" stroke="#666" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="500" y="92" width="160" height="56" rx="10" fill="#171a22" stroke="#ffb43c"/>
+  <text x="580" y="116" fill="#e8ecf4" font-size="13" text-anchor="middle">动作 a（转头/窥视）</text>
+  <text x="580" y="136" fill="#969eb3" font-size="10.5" text-anchor="middle">argmin 世界不确定（驱力）</text>
+  <path d="M580 148 Q580 200 480 220" fill="none" stroke="#666" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="300" y="200" width="180" height="56" rx="10" fill="#171a22" stroke="#3ddc97"/>
+  <text x="390" y="224" fill="#e8ecf4" font-size="13" text-anchor="middle">相机 o（下一帧）</text>
+  <text x="390" y="244" fill="#969eb3" font-size="10.5" text-anchor="middle">action_t → obs_{t+1} 因果对齐</text>
+  <path d="M300 228 Q160 228 140 180" fill="none" stroke="#666" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="60" y="92" width="160" height="56" rx="10" fill="#171a22" stroke="#c792ea"/>
+  <text x="140" y="116" fill="#e8ecf4" font-size="13" text-anchor="middle">归因修正（环1）</text>
+  <text x="140" y="136" fill="#969eb3" font-size="10.5" text-anchor="middle">证据门控 · 冻结/惊讶</text>
+  <path d="M140 92 Q140 44 240 44" fill="none" stroke="#666" stroke-width="1.6" marker-end="url(#a)"/>
+</svg>
+</div>
+<div class="flow" style="text-align:center"><b>B(t+1) = Update(B, o, a)　→　a(t+1) = argmin Uncertainty(B, a)　→　o = Camera(a)</b><br>同一循环在帧级、事件级、课程级重复——不是五个环，是一台机。</div>
+
+<h2>三条件怎么落到这台机上</h2>
+<div class="card">
+  <div class="flow"><b>① 身体</b>：云台就是效应器；动作有测量（已有）</div>
+  <div class="flow"><b>② 因果闭环</b>：runtime 常驻运行，永不 reset；每帧记录 (obs, action, belief, evidence, surprise)，因果对齐 action_t → obs_{t+1}</div>
+  <div class="flow"><b>③ 内在驱力</b>：argmin 世界信念的不确定度——不是预测像素误差（那会 collapse），而是<b>对世界结构的无知</b>：窥视被冻结的信念、看误差最大的区域、验证“笔还在不在”</div>
+  <div class="flow">防退化条款：只最小化预测误差会学出“静止平均图”（已实证）；驱力必须含<b>信息增益/学习进步</b>，否则飞轮变懒轮</div>
+</div>
+
+<h2>与已有战果的接口</h2>
+<div class="card"><span class="small">描述子（what）与惊讶核心已验证 → 直接接入 runtime 的 B；<br>学习型证据门控（M1）→ runtime 的归因修正；<br>实验台/采集器保留为“录制模式”，生命机另开“生存模式”：连续经验流 life_001…<br>记分牌不变：VoE 笔测试、A≈C&gt;B；新增运行指标：闭环延迟、因果对齐率、驱力/随机对照</span></div>
+
+<div class="small" style="margin-top:26px">实现：code/life.py（Perpetual Runtime v0）· docs/17 方向标定 · docs/15 飞轮设计</div>
+</body></html>
