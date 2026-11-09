@@ -9,6 +9,7 @@ r"""Claire 实验台 v4：引导式。R 开始 → 每步 HUD 提示 → Tab 确
 键：
   R        开始实验（开始录制+引导）
   Tab      确认当前步骤（自动事件标记；最后一步=保存并自动编号 A1/A2…）
+  N N      作废本轮并重来（连按两次确认）
   Ctrl+S   立即保存（自动编号）
   O        切换 A/B/C 协议（未录制时）
   P        暂停/继续
@@ -142,7 +143,7 @@ def render(canvas, frame, state, cfg, show_help):
         cv2.line(img, (x, ty + 34), (x, ty + 60), tuple(th["accent"]), 2)
 
     if show_help:
-        img = put_text(img, "O=切换A/B/C  R=开始  Tab=确认步骤  Ctrl+S=保存  P=暂停  1/2/3/4=手动标记  A/D/W/S/Z/X/C/V=转头  F=全屏",
+        img = put_text(img, "O=切换A/B/C  N×2=作废重来  R=开始  Tab=确认步骤  Ctrl+S=保存  P=暂停  1/2/3/4=手动标记  A/D/W/S/Z/X/C/V=转头  F=全屏",
                        (20, H - 18), tuple(th["text_dim"]), "s")
     return img
 
@@ -222,7 +223,7 @@ def main():
              "pan": 0.0, "tilt": 0.0, "dpan": 0.0, "dtilt": 0.0, "events": [], "event_marks": [],
              "row_phases": [], "clock": "", "brightness": 0.0, "cam_fps": 0.0,
              "place": args.place, "object": args.object, "run_seq": 1,
-             "guide_text": "", "guide_last": False, "guide_idx": -1, "done": {}, "target": args.target}
+             "guide_text": "", "guide_last": False, "guide_idx": -1, "done": {}, "target": args.target, "void_confirm": False}
     rows, events, marks = [], [], {}
     prev_pose, last_capture = None, 0.0
     t_rec0 = [None]
@@ -326,6 +327,10 @@ def main():
                 state["row_phases"].append("visible")
                 state["frame_i"] += 1
 
+            if kk not in (ord("n"), 0, 255) and state.get("void_confirm") and kk != ord("n"):
+                state["void_confirm"] = False
+                if state["guide_text"].startswith("⚠"):
+                    state["guide_text"] = "按 R 开始本轮实验" if not state["recording"] else steps[max(0, state["guide_idx"])][0]
             disp = render(np.zeros((720, 1280, 3), np.uint8), frame, state, cfg, show_help=True)
             cv2.imshow(win, disp)
             k = cv2.waitKey(20)
@@ -348,6 +353,24 @@ def main():
                 do_save()
             elif kk == ord("p"):
                 state["paused"] = not state["paused"]
+            elif kk == ord("n"):
+                if state.get("void_confirm"):
+                    for r in rows:
+                        try:
+                            Path(r["_tmp"]).unlink(missing_ok=True)
+                        except Exception:
+                            pass
+                    rows.clear(); events.clear(); marks.clear()
+                    state["frame_i"] = 0; state["events"] = []; state["event_marks"] = []
+                    state["row_phases"] = []; state["guide_idx"] = -1
+                    state["recording"] = False; state["paused"] = False
+                    state["void_confirm"] = False
+                    state["guide_text"] = "本轮已作废。按 R 重新开始"
+                    t_rec0[0] = None
+                    print("[VOID] 本轮已作废，按 R 重来")
+                else:
+                    state["void_confirm"] = True
+                    state["guide_text"] = "⚠ 再按一次 N 确认作废本轮（按其他键取消）"
             elif kk == ord("o") and not state["recording"]:
                 nxt = {"A": "B", "B": "C", "C": "A"}[state["proto"]]
                 state["proto"] = nxt
