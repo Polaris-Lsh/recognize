@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Claire · 理解飞轮原理</title>
+<style>
+  :root{--bg:#0e1016;--panel:#171a22;--border:#2a2f3d;--accent:#00d2ff;--accent2:#ffb43c;--text:#e8ecf4;--dim:#969eb3;--green:#3ddc97;--red:#ff6b6b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:"Microsoft YaHei",system-ui,sans-serif;line-height:1.75;padding:40px 6vw 80px}
+  h1{font-size:30px;margin-bottom:6px}
+  h2{font-size:21px;margin:44px 0 14px;color:var(--accent);border-left:4px solid var(--accent);padding-left:12px}
+  h3{font-size:16px;margin:18px 0 8px;color:var(--accent2)}
+  .sub{color:var(--dim);margin-bottom:28px;font-size:14px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin:14px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .loop{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--panel)}
+  .loop .n{display:inline-block;background:var(--accent);color:#062;font-weight:700;border-radius:8px;padding:2px 12px;font-size:13px;margin-bottom:8px}
+  .loop.l1 .n{background:var(--accent2)}.loop.l2 .n{background:var(--green)}.loop.l3 .n{background:#c792ea}.loop.l4 .n{background:var(--red)}
+  .flow{font-family:Consolas,monospace;font-size:13.5px;color:var(--dim);margin:8px 0}
+  .flow b{color:var(--text)}
+  .pill{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:2px 12px;font-size:12.5px;color:var(--dim);margin:3px 4px 3px 0}
+  .ok{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}.warn{color:var(--accent2);font-weight:700}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+  th,td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+  th{background:#1c2029;color:var(--accent)}
+  .quote{border-left:3px solid var(--accent2);padding:10px 16px;background:#1a1d26;color:var(--dim);margin:12px 0;font-size:14px}
+  .small{font-size:12.5px;color:var(--dim)}
+</style>
+</head>
+<body>
+
+<h1>让“理解”自己长出来：飞轮原理</h1>
+<div class="sub">Claire · 2026-11-09 · 具身优先 / 涌现优先 / 先设计后跑</div>
+
+<div class="card">
+  <h3>纲领（我们的原生主张）</h3>
+  <div class="quote">先找出视觉领域<b>不需要被显式编码、能自发涌现</b>的能力；她拥有这些能力之后，再赋予语义，最终得到原生视觉。</div>
+  结构化表征应当是<b>训练的副产品</b>，不是搭进去的零件：
+  <div>
+    <span class="pill">物体绑定（DINOv2）= 特定训练的副产品</span>
+    <span class="pill">类人凝视（ViT）= 副产品</span>
+    <span class="pill">语言符号化 = 后置语义</span>
+    <span class="pill">自发分割 / 相变 = 涌现目标</span>
+    <span class="pill">具身 = 我们独有的变量</span>
+  </div>
+</div>
+
+<h2>为什么是具身：我们和别人不一样的那一格</h2>
+<div class="grid">
+  <div class="card"><b>别人（iSEE / SOTA）</b><br><span class="small">被动等视频里出现遮挡；DINOv2 预训练特征；合成数据为主</span></div>
+  <div class="card"><b>我们</b><br><span class="small">真实的头能<b>自己制造</b>遮挡–重现事件；自运动有测量；经验自己挣；零预训练</span></div>
+</div>
+<div class="quote">别人研究“看到遮挡后会怎样”；我们研究“<b>自己去制造遮挡的系统，能不能长出恒存</b>”。这是 iSEE 明说没做的。</div>
+
+<h2>飞轮五环</h2>
+<div class="grid">
+  <div class="loop"><div class="n">环0 预测</div><div class="flow">看 → 编码 <b>z</b> → 状态 <b>h</b> → 预测 → 误差学习</div><span class="small">已实现。产出“知道”，不产出“预期”（11/8 证明）。</span></div>
+  <div class="loop l1"><div class="n">环1 预期</div><div class="flow"><b>信念默认保持</b>；更新要证据；变化先归因：“我动 / 被挡 / 世界动”</div><span class="small">“被挡”→解释掉误差，信念不动。<b>预期诞生于此；惊讶才有来源。</b></span></div>
+  <div class="loop l2"><div class="n">环2 主动看</div><div class="flow">误差高 → 转去看　·　持有未验证 → 去窥视　·　学习快处优先</div><span class="small">婴儿“violation → 看更久”的物理形态。具身在这里发力。</span></div>
+  <div class="loop l3"><div class="n">环3 重现课程</div><div class="flow">自己转头 → 东西进出视野 → <b>重现处 = 免费标签</b></div><span class="small">Gibson 原理；iSEE 的监督来源，我们能主动生产。</span></div>
+  <div class="loop l4"><div class="n">环4 能力记分</div><div class="flow">VoE 笔测试 · 恒存 · 事件编码 · 跨 run 泛化</div><span class="small">每级能力一张卡；“理解长了多少”可量化。</span></div>
+</div>
+
+<h2>iSEE 给我们的三条原则（搬原则，不搬槽位）</h2>
+<table>
+  <tr><th>原则</th><th>机制</th><th>我们要的版本</th></tr>
+  <tr><td>证据门控</td><td>注意力 ÷ 自身历史最大值；掉了=被挡→冻结</td><td>信念默认保持；证据消失≠物体消失</td></tr>
+  <tr><td>what/where 分离</td><td>外观冻结供重识别；位置继续走</td><td>原则保留；表示不固定成离散槽位</td></tr>
+  <tr><td>重现监督</td><td>重现处当唯一训练信号（Gibson）</td><td>由环3 主动生产重现事件</td></tr>
+</table>
+<div class="small">iSEE 突破：86% 重识别（基线 32%）。局限：槽位补丁、DINOv2 预训练、被动视频。我们取其“学习结构”，弃其“预制表征”。</div>
+
+<h2>甲路线：环1 机制验证（11/9 实测）</h2>
+<div class="card">
+  <h3>只改一个变量：遮挡期信念冻不冻结</h3>
+  <div class="flow"><b>EHB</b>：信念冻结到遮挡前 → 揭幕时“惊讶”＝与冻结信念的差异</div>
+  <div class="flow"><b>EMA 对照</b>：信念一直被输入缓慢覆写（无预期）</div>
+  <h3 style="margin-top:14px">预注册预测</h3>
+  <div class="flow">揭幕惊讶：violation（笔没了）&gt; consistent（笔回来）；且 EHB 差距 &gt; EMA 差距</div>
+  <h3>结果</h3>
+  <table>
+    <tr><th>机制</th><th>consistent</th><th>violation</th><th>预测</th></tr>
+    <tr><td>EHB（冻结）</td><td>0.18</td><td>0.04</td><td class="no">失败</td></tr>
+    <tr><td>EMA（漂移）</td><td>0.53</td><td>0.45</td><td class="no">失败</td></tr>
+  </table>
+  <div class="quote">失败方式有信息：信念是<b>整场景编码</b>——笔只占画面一小块，“笔没了”对 z 的扰动不如相机转 2°。信号被位姿淹没。</div>
+  <h3>因此下一版必须</h3>
+  <div class="flow">信念绑定到<b>物体级证据</b>（笔自己的外观/位置），而不是整幅画</div>
+  <div class="flow">物体加权从<b>运动/注意</b>里自己长出来——不画框、不给标签（涌现纲领）</div>
+  <div class="flow">这正好把环1（预期）和环3（重现课程）接上：<b>自我制造的重现事件同时提供物体发现与恒存监督</b></div>
+</div>
+
+<h2>生长阶梯（每级一张能力卡）</h2>
+<div class="card">
+  <div class="flow">
+    <b>L0</b> 时序连续（已有）→ <b>L1</b> 恒存（预期被挡物仍在）→ <b>L2</b> 惊讶（VoE：笔没了反应更大）
+    → <b>L3</b> 分组（一起动的是一伙）→ <b>L4</b> 归因（我动/被挡/世界动）→ <b>L5</b> 时空规律 → <b>L6</b> 好奇（主动找不懂）
+  </div>
+</div>
+
+<h2>点火实验（设计已锁定）</h2>
+<div class="card">
+  <div class="flow"><b>飞轮组</b>：误差驱动转头 + 自产遮挡课程 + 物体级信念</div>
+  <div class="flow"><b>放养组</b>：同样数据量，随机转头</div>
+  <div class="flow"><b>记分牌</b>：VoE 笔测试——violation 揭幕惊讶 &gt; consistent（预注册）</div>
+  <div class="flow"><b>判定</b>：飞轮组出现惊讶、放养组没有 → 飞轮成立</div>
+  <div class="quote">不放她盲跑。每个环先被单独验证（像今晚这样），再联动。失败也算结果——写进能力卡。</div>
+</div>
+
+<div class="small" style="margin-top:32px">数据与代码：data/results/E2.1/loop1_ehb.json · code/loop1_expectation.py · docs/15-飞轮设计.md</div>
+</body>
+</html>
