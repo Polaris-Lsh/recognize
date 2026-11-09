@@ -14,19 +14,20 @@
 code/                 运行代码（扁平导入，勿改路径）
   bench.py            实验台 v4（引导式；R/Tab/Shift+S/N×2/O）
   validate_run.py     数据关卡（S1结构/S2遮挡真实/S3操纵正确）
-  life.py             生命运行时 v0（持续闭环+内在驱力）
+  life.py             生命运行时 v1（在线动作世界模型+分歧好奇）
+  evaluate_life.py    公共 probe 冻结评估（true/zero/shuffled/copy）
   analysis_abc.py     A/B/C 描述子分析（主结果）
   machine_v1.py       统一机器 v1（惊讶核心 + 失败检测记录）
   evidence_v2.py      证据原语 v2（F19 失败留档）
   loop1_*.py          环1 各步实验
   stage2*.py          第二阶段时序模型与电池
   train.py / evaluate.py / audit_run.py / collect_episode.py / viewer.py
-  devices/ models/ experiments/  支撑包
+  devices/ models/ experiments/  支撑包（models/online_world.py=LifeV1 模型）
 
 data/
-  experiments/        当前有效数据（A*/B*/C*）+ 第一阶段 125×train_random + e21_*
-  life/               生命运行时真实会话（空，待跑）
-  results/            结果：E2.1（第二阶段全部指标/图）、T6（第一阶段）
+  experiments/        当前有效数据（A*/B*/C*）+ 第一阶段 125×train_random + e21_* + probe_world_001
+  life/               LifeV1 真实会话、回放、stream.csv、latest.jpg、model.pt
+  results/            结果：E2.1、T6、LifeV1（公共 probe 对比）
     _debug/           一次性调试图
   _archive/           失效/冒烟数据（invalid_runs/ life_smoke/）
 
@@ -50,6 +51,9 @@ hardware/             STEP / STL / 3MF
 - 方向标定：`docs/17-方向标定.md`
 - 原理页：`docs/explainer_story.html` / `explainer_conditions.html` / `explainer_flywheel.html`
 - 主结果图：`data/results/E2.1/scoreboard_oracle.png`、`evidence_v2_scoreboard.png`
+- **LifeV1 成果与故事：`docs/18-成果与故事.md`**（好奇心 vs 随机：探针 2/2 vs 0/2）
+- LifeV1 数据：`data/life/life_v1_{curiosity,random}_{001,002}/`、探针 `data/experiments/probe_world_001/`、复核 `data/results/LifeV1/recheck.json`
+- LifeV1 公共 probe：`data/results/LifeV1/probe_world_001_repeated.json`（两对好奇/随机）
 
 ## 常用命令
 
@@ -67,8 +71,11 @@ $env:PYTHONPATH="code"
 # A/B/C 主分析
 .venv\Scripts\python.exe code\analysis_abc.py
 
-# 生命运行时（真实会话前先冒烟）
-.venv\Scripts\python.exe code\life.py --steps 20 --run-id life_001
+# 生命运行时 v1（真实会话前先冒烟；random 为对照）
+.venv\Scripts\python.exe code\life.py --steps 80 --drive curiosity --run-id life_new
+
+# 在公共 probe 上冻结比较，不更新模型
+.venv\Scripts\python.exe code\evaluate_life.py --run data\experiments\probe_world_001 --models life_v1_curiosity_001 life_v1_random_001
 ```
 
 ## 纪律
