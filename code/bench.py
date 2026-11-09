@@ -252,7 +252,7 @@ def main():
     def do_save(auto=True):
         if not rows:
             print("[WARN] buffer 空"); return
-        rid, n = next_id(args.protocol, auto_n[0])
+        rid, n = next_id(args.protocol, 1)
         if save_run(state, rows, events, marks, args, cfg, rid):
             auto_n[0] = n + 1
             state["done"][args.protocol] = state["done"].get(args.protocol, 0) + 1
@@ -375,6 +375,8 @@ def main():
                 nxt = {"A": "B", "B": "C", "C": "A"}[state["proto"]]
                 state["proto"] = nxt
                 args.protocol = nxt
+                steps = guide_steps(nxt)
+                state["guide_text"] = f"已切换到 {nxt} 类。按 R 开始"
                 print(f"[PROTO] 切换到 {nxt} 类")
             elif kk == ord("a"):
                 head.send_pose(np.clip(state["pan"] - step, PAN_MIN, PAN_MAX), state["tilt"])
