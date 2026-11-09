@@ -327,14 +327,14 @@ def main():
                 state["row_phases"].append("visible")
                 state["frame_i"] += 1
 
-            if kk not in (ord("n"), 0, 255) and state.get("void_confirm") and kk != ord("n"):
-                state["void_confirm"] = False
-                if state["guide_text"].startswith("⚠"):
-                    state["guide_text"] = "按 R 开始本轮实验" if not state["recording"] else steps[max(0, state["guide_idx"])][0]
             disp = render(np.zeros((720, 1280, 3), np.uint8), frame, state, cfg, show_help=True)
             cv2.imshow(win, disp)
             k = cv2.waitKey(20)
             kk = k & 0xFF
+            if kk not in (ord("n"), 0, 255) and state.get("void_confirm"):
+                state["void_confirm"] = False
+                if state["guide_text"].startswith("⚠"):
+                    state["guide_text"] = "按 R 开始本轮实验" if not state["recording"] else steps[max(0, state["guide_idx"])][0]
             if kk == 27:
                 if rows:
                     ans = input(">> 未保存数据，输入 y 保存退出，回车丢弃: ").strip().lower()
