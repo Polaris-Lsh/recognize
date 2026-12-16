@@ -1,0 +1,81 @@
+{
+  "violation_E21b_synthetic": {
+    "consistent": {
+      "h_reveal_dev": 0.0014325171941891313,
+      "z_reveal_dev": 0.004070571158081293
+    },
+    "violation": {
+      "h_reveal_dev": 0.0017633050447329879,
+      "z_reveal_dev": 0.0072103021666407585
+    },
+    "control_run_diff": {
+      "h_reveal_dev": 0.0016598880756646395,
+      "z_reveal_dev": 0.006896329112350941
+    },
+    "violation_minus_consistent_h": 0.0003307878505438566,
+    "control_minus_consistent_h": 0.0002273708814755082,
+    "note": "synthetic splice of real frames; natural E2.1b (object moved while covered) still to be collected"
+  },
+  "self_vs_external_E22": {
+    "e21_self_002": {
+      "mean": 0.0002941517741419375,
+      "by_phase": {
+        "visible": 0.0002941517741419375
+      }
+    },
+    "e21_external_001": {
+      "mean": 0.0020494358614087105,
+      "by_phase": {
+        "external_motion": 0.0020284040365368128,
+        "visible": 0.0020635356195271015
+      }
+    },
+    "e21_handheld_001": {
+      "mean": 0.0003313808992970735,
+      "by_phase": {
+        "visible": 0.0003313808992970735
+      }
+    },
+    "e21_occlusion_001": {
+      "mean": 0.012969420291483402,
+      "by_phase": {
+        "occluded": 0.014431849122047424,
+        "visible": 0.01252239104360342
+      }
+    },
+    "external_spike": -3.5131582990288734e-05,
+    "self_vs_handheld": -3.722912515513599e-05
+  },
+  "structure_D": {
+    "knn_condition_from_z": 0.6944444444444444,
+    "knn_condition_from_h": 0.6416666666666667,
+    "knn_phase_from_z": 0.8833333333333333,
+    "knn_phase_from_h": 0.8333333333333334
+  },
+  "timescale": {
+    "autocorr_time_h": 1,
+    "autocorr_time_z": 1,
+    "dev_vs_occl_len": {
+      "5": {
+        "gru_dev": 0.0007511258008889854,
+        "z_dev": 0.00494009256362915
+      },
+      "10": {
+        "gru_dev": 0.0005518317339010537,
+        "z_dev": 0.003873103763908148
+      },
+      "20": {
+        "gru_dev": 0.002104315208271146,
+        "z_dev": 0.004751804284751415
+      },
+      "40": {
+        "gru_dev": 0.0017135173548012972,
+        "z_dev": 0.004132012836635113
+      },
+      "70": {
+        "gru_dev": 0.0022590525913983583,
+        "z_dev": 0.005002863239496946
+      }
+    }
+  }
+}

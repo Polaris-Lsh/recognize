@@ -1,0 +1,105 @@
+{
+  "consistent": {
+    "e21b_consistent_002": {
+      "ncc_mask": 0.40329834818840027,
+      "ncc_bg": 0.7983843088150024,
+      "balanced_mismatch": 0.3950859606266022,
+      "mask_frac": 0.14220052083333334
+    },
+    "e21b_consistent_003": {
+      "ncc_mask": 0.8329374194145203,
+      "ncc_bg": 0.9101614356040955,
+      "balanced_mismatch": 0.0772240161895752,
+      "mask_frac": 0.13352864583333332
+    },
+    "e21b_consistent_004": {
+      "ncc_mask": 0.5985444188117981,
+      "ncc_bg": 0.8691068887710571,
+      "balanced_mismatch": 0.27056246995925903,
+      "mask_frac": 0.11169270833333333
+    }
+  },
+  "violation": {
+    "e21b_violation_001": {
+      "ncc_mask": 0.7368822693824768,
+      "ncc_bg": 0.8756758570671082,
+      "balanced_mismatch": 0.13879358768463135,
+      "mask_frac": 0.12971354166666665
+    },
+    "e21b_violation_002": {
+      "ncc_mask": 0.29663172364234924,
+      "ncc_bg": 0.8272514343261719,
+      "balanced_mismatch": 0.5306197106838226,
+      "mask_frac": 0.121484375
+    },
+    "e21b_violation_003": {
+      "ncc_mask": 0.6730203032493591,
+      "ncc_bg": 0.8401136994361877,
+      "balanced_mismatch": 0.1670933961868286,
+      "mask_frac": 0.12860677083333333
+    }
+  },
+  "summary": {
+    "balanced_mismatch": {
+      "consistent": {
+        "mean": 0.248,
+        "per_run": [
+          0.395,
+          0.077,
+          0.271
+        ]
+      },
+      "violation": {
+        "mean": 0.279,
+        "per_run": [
+          0.139,
+          0.531,
+          0.167
+        ]
+      },
+      "effect": 0.031,
+      "violation_gt_consistent": true
+    },
+    "ncc_mask": {
+      "consistent": {
+        "mean": 0.612,
+        "per_run": [
+          0.403,
+          0.833,
+          0.599
+        ]
+      },
+      "violation": {
+        "mean": 0.569,
+        "per_run": [
+          0.737,
+          0.297,
+          0.673
+        ]
+      },
+      "effect": -0.043,
+      "violation_gt_consistent": false
+    },
+    "ncc_bg": {
+      "consistent": {
+        "mean": 0.859,
+        "per_run": [
+          0.798,
+          0.91,
+          0.869
+        ]
+      },
+      "violation": {
+        "mean": 0.848,
+        "per_run": [
+          0.876,
+          0.827,
+          0.84
+        ]
+      },
+      "effect": -0.011,
+      "violation_gt_consistent": false
+    },
+    "prediction_holds": true
+  }
+}

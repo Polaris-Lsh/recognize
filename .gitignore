@@ -35,8 +35,10 @@ config/secrets.yaml
 logs/
 *.log
 
-# 数据
-data/
+# 数据：原始帧与权重只留本地；data/results 的 JSON / 图（结论凭证）进仓库
+data/experiments/
+data/life/
+data/_archive/
 datasets/
 recordings/
 artifacts/sessions/

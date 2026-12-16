@@ -1,0 +1,81 @@
+{
+  "violation_E21b_synthetic": {
+    "consistent": {
+      "h_reveal_dev": 0.005554241128265858,
+      "z_reveal_dev": 0.010827800258994102
+    },
+    "violation": {
+      "h_reveal_dev": 0.005927169229835272,
+      "z_reveal_dev": 0.010299324989318848
+    },
+    "control_run_diff": {
+      "h_reveal_dev": 0.005930808372795582,
+      "z_reveal_dev": 0.010299324989318848
+    },
+    "violation_minus_consistent_h": 0.00037292810156941414,
+    "control_minus_consistent_h": 0.0003765672445297241,
+    "note": "synthetic splice of real frames; natural E2.1b (object moved while covered) still to be collected"
+  },
+  "self_vs_external_E22": {
+    "e21_self_002": {
+      "mean": 1.2247870699866326e-06,
+      "by_phase": {
+        "visible": 1.2247870699866326e-06
+      }
+    },
+    "e21_external_001": {
+      "mean": 0.00010867761011468247,
+      "by_phase": {
+        "external_motion": 0.00026851941947825253,
+        "visible": 1.5210580386337824e-06
+      }
+    },
+    "e21_handheld_001": {
+      "mean": 0.00903364922851324,
+      "by_phase": {
+        "visible": 0.00903364922851324
+      }
+    },
+    "e21_occlusion_001": {
+      "mean": 0.0352291502058506,
+      "by_phase": {
+        "occluded": 0.03299855813384056,
+        "visible": 0.035910993814468384
+      }
+    },
+    "external_spike": 0.00026699836143961875,
+    "self_vs_handheld": -0.009032424441443254
+  },
+  "structure_D": {
+    "knn_condition_from_z": 0.42777777777777776,
+    "knn_condition_from_h": 0.6166666666666667,
+    "knn_phase_from_z": 0.8722222222222222,
+    "knn_phase_from_h": 0.8472222222222222
+  },
+  "timescale": {
+    "autocorr_time_h": 1,
+    "autocorr_time_z": 1,
+    "dev_vs_occl_len": {
+      "5": {
+        "gru_dev": 0.0033055185340344906,
+        "z_dev": 0.006785273551940918
+      },
+      "10": {
+        "gru_dev": 0.004789543338119984,
+        "z_dev": 0.00979522429406643
+      },
+      "20": {
+        "gru_dev": 0.005160721950232983,
+        "z_dev": 0.010412534698843956
+      },
+      "40": {
+        "gru_dev": 0.005713315214961767,
+        "z_dev": 0.01095540076494217
+      },
+      "70": {
+        "gru_dev": 0.005620467010885477,
+        "z_dev": 0.010854524560272694
+      }
+    }
+  }
+}

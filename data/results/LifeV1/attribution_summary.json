@@ -1,0 +1,16 @@
+{
+  "external001": {
+    "pre_true": 0.11236468506486792,
+    "motion_true": 0.16045695962775655,
+    "true_change_relative": 0.42800168518360593,
+    "copy_change_relative": -0.16729742308136453,
+    "disagreement_change_relative": -0.002346449122916816
+  },
+  "external002": {
+    "pre_true": 0.15683833274402117,
+    "motion_true": 0.16356422363960443,
+    "true_change_relative": 0.04288422847851048,
+    "copy_change_relative": -0.048870232348315,
+    "disagreement_change_relative": 0.2092897335405306
+  }
+}

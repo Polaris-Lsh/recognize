@@ -1,0 +1,661 @@
+{
+  "detected_occl_windows": {
+    "e21b_consistent_002": [
+      99,
+      102
+    ],
+    "e21b_consistent_003": [
+      138,
+      142
+    ],
+    "e21b_consistent_004": [
+      99,
+      102
+    ],
+    "e21b_violation_001": [
+      92,
+      94
+    ],
+    "e21b_violation_002": [
+      99,
+      102
+    ],
+    "e21b_violation_003": [
+      155,
+      158
+    ]
+  },
+  "n_configs": 48,
+  "positive_fraction": 0.5,
+  "effect_range": [
+    -12.422,
+    3.935
+  ],
+  "median_effect": -0.001,
+  "rows": [
+    {
+      "pct": 75,
+      "reveal": [
+        170,
+        185
+      ],
+      "illum": false,
+      "metric": "abs_balanced",
+      "cons": -25.352,
+      "viol": -25.209,
+      "effect": 0.143,
+      "positive": true
+    },
+    {
+      "pct": 75,
+      "reveal": [
+        170,
+        185
+      ],
+      "illum": false,
+      "metric": "ncc_balanced",
+      "cons": 0.357,
+      "viol": 0.376,
+      "effect": 0.019,
+      "positive": true
+    },
+    {
+      "pct": 75,
+      "reveal": [
+        170,
+        185
+      ],
+      "illum": true,
+      "metric": "abs_balanced",
+      "cons": -24.668,
+      "viol": -26.581,
+      "effect": -1.913,
+      "positive": false
+    },
+    {
+      "pct": 75,
+      "reveal": [
+        170,
+        185
+      ],
+      "illum": true,
+      "metric": "ncc_balanced",
+      "cons": 0.331,
+      "viol": 0.378,
+      "effect": 0.047,
+      "positive": true
+    },
+    {
+      "pct": 75,
+      "reveal": [
+        185,
+        205
+      ],
+      "illum": false,
+      "metric": "abs_balanced",
+      "cons": -12.734,
+      "viol": -11.163,
+      "effect": 1.571,
+      "positive": true
+    },
+    {
+      "pct": 75,
+      "reveal": [
+        185,
+        205
+      ],
+      "illum": false,
+      "metric": "ncc_balanced",
+      "cons": 0.133,
+      "viol": 0.114,
+      "effect": -0.019,
+      "positive": false
+    },
+    {
+      "pct": 75,
+      "reveal": [
+        185,
+        205
+      ],
+      "illum": true,
+      "metric": "abs_balanced",
+      "cons": -12.134,
+      "viol": -11.476,
+      "effect": 0.658,
+      "positive": true
+    },
+    {
+      "pct": 75,
+      "reveal": [
+        185,
+        205
+      ],
+      "illum": true,
+      "metric": "ncc_balanced",
+      "cons": 0.116,
+      "viol": 0.11,
+      "effect": -0.006,
+      "positive": false
+    },
+    {
+      "pct": 75,
+      "reveal": [
+        195,
+        215
+      ],
+      "illum": false,
+      "metric": "abs_balanced",
+      "cons": -16.35,
+      "viol": -12.415,
+      "effect": 3.935,
+      "positive": true
+    },
+    {
+      "pct": 75,
+      "reveal": [
+        195,
+        215
+      ],
+      "illum": false,
+      "metric": "ncc_balanced",
+      "cons": 0.191,
+      "viol": 0.139,
+      "effect": -0.052,
+      "positive": false
+    },
+    {
+      "pct": 75,
+      "reveal": [
+        195,
+        215
+      ],
+      "illum": true,
+      "metric": "abs_balanced",
+      "cons": -15.754,
+      "viol": -12.692,
+      "effect": 3.061,
+      "positive": true
+    },
+    {
+      "pct": 75,
+      "reveal": [
+        195,
+        215
+      ],
+      "illum": true,
+      "metric": "ncc_balanced",
+      "cons": 0.172,
+      "viol": 0.135,
+      "effect": -0.037,
+      "positive": false
+    },
+    {
+      "pct": 85,
+      "reveal": [
+        170,
+        185
+      ],
+      "illum": false,
+      "metric": "abs_balanced",
+      "cons": -27.985,
+      "viol": -29.534,
+      "effect": -1.549,
+      "positive": false
+    },
+    {
+      "pct": 85,
+      "reveal": [
+        170,
+        185
+      ],
+      "illum": false,
+      "metric": "ncc_balanced",
+      "cons": 0.378,
+      "viol": 0.401,
+      "effect": 0.023,
+      "positive": true
+    },
+    {
+      "pct": 85,
+      "reveal": [
+        170,
+        185
+      ],
+      "illum": true,
+      "metric": "abs_balanced",
+      "cons": -27.426,
+      "viol": -30.209,
+      "effect": -2.783,
+      "positive": false
+    },
+    {
+      "pct": 85,
+      "reveal": [
+        170,
+        185
+      ],
+      "illum": true,
+      "metric": "ncc_balanced",
+      "cons": 0.336,
+      "viol": 0.4,
+      "effect": 0.064,
+      "positive": true
+    },
+    {
+      "pct": 85,
+      "reveal": [
+        185,
+        205
+      ],
+      "illum": false,
+      "metric": "abs_balanced",
+      "cons": -11.48,
+      "viol": -12.104,
+      "effect": -0.625,
+      "positive": false
+    },
+    {
+      "pct": 85,
+      "reveal": [
+        185,
+        205
+      ],
+      "illum": false,
+      "metric": "ncc_balanced",
+      "cons": 0.099,
+      "viol": 0.104,
+      "effect": 0.006,
+      "positive": true
+    },
+    {
+      "pct": 85,
+      "reveal": [
+        185,
+        205
+      ],
+      "illum": true,
+      "metric": "abs_balanced",
+      "cons": -11.633,
+      "viol": -12.424,
+      "effect": -0.791,
+      "positive": false
+    },
+    {
+      "pct": 85,
+      "reveal": [
+        185,
+        205
+      ],
+      "illum": true,
+      "metric": "ncc_balanced",
+      "cons": 0.092,
+      "viol": 0.101,
+      "effect": 0.01,
+      "positive": true
+    },
+    {
+      "pct": 85,
+      "reveal": [
+        195,
+        215
+      ],
+      "illum": false,
+      "metric": "abs_balanced",
+      "cons": -16.069,
+      "viol": -13.678,
+      "effect": 2.391,
+      "positive": true
+    },
+    {
+      "pct": 85,
+      "reveal": [
+        195,
+        215
+      ],
+      "illum": false,
+      "metric": "ncc_balanced",
+      "cons": 0.171,
+      "viol": 0.136,
+      "effect": -0.035,
+      "positive": false
+    },
+    {
+      "pct": 85,
+      "reveal": [
+        195,
+        215
+      ],
+      "illum": true,
+      "metric": "abs_balanced",
+      "cons": -16.123,
+      "viol": -14.12,
+      "effect": 2.003,
+      "positive": true
+    },
+    {
+      "pct": 85,
+      "reveal": [
+        195,
+        215
+      ],
+      "illum": true,
+      "metric": "ncc_balanced",
+      "cons": 0.154,
+      "viol": 0.133,
+      "effect": -0.022,
+      "positive": false
+    },
+    {
+      "pct": 90,
+      "reveal": [
+        170,
+        185
+      ],
+      "illum": false,
+      "metric": "abs_balanced",
+      "cons": -29.064,
+      "viol": -31.869,
+      "effect": -2.805,
+      "positive": false
+    },
+    {
+      "pct": 90,
+      "reveal": [
+        170,
+        185
+      ],
+      "illum": false,
+      "metric": "ncc_balanced",
+      "cons": 0.366,
+      "viol": 0.371,
+      "effect": 0.004,
+      "positive": true
+    },
+    {
+      "pct": 90,
+      "reveal": [
+        170,
+        185
+      ],
+      "illum": true,
+      "metric": "abs_balanced",
+      "cons": -29.168,
+      "viol": -32.963,
+      "effect": -3.795,
+      "positive": false
+    },
+    {
+      "pct": 90,
+      "reveal": [
+        170,
+        185
+      ],
+      "illum": true,
+      "metric": "ncc_balanced",
+      "cons": 0.325,
+      "viol": 0.369,
+      "effect": 0.044,
+      "positive": true
+    },
+    {
+      "pct": 90,
+      "reveal": [
+        185,
+        205
+      ],
+      "illum": false,
+      "metric": "abs_balanced",
+      "cons": -8.431,
+      "viol": -11.732,
+      "effect": -3.301,
+      "positive": false
+    },
+    {
+      "pct": 90,
+      "reveal": [
+        185,
+        205
+      ],
+      "illum": false,
+      "metric": "ncc_balanced",
+      "cons": 0.051,
+      "viol": 0.078,
+      "effect": 0.027,
+      "positive": true
+    },
+    {
+      "pct": 90,
+      "reveal": [
+        185,
+        205
+      ],
+      "illum": true,
+      "metric": "abs_balanced",
+      "cons": -9.139,
+      "viol": -11.96,
+      "effect": -2.821,
+      "positive": false
+    },
+    {
+      "pct": 90,
+      "reveal": [
+        185,
+        205
+      ],
+      "illum": true,
+      "metric": "ncc_balanced",
+      "cons": 0.059,
+      "viol": 0.075,
+      "effect": 0.017,
+      "positive": true
+    },
+    {
+      "pct": 90,
+      "reveal": [
+        195,
+        215
+      ],
+      "illum": false,
+      "metric": "abs_balanced",
+      "cons": -14.315,
+      "viol": -13.535,
+      "effect": 0.78,
+      "positive": true
+    },
+    {
+      "pct": 90,
+      "reveal": [
+        195,
+        215
+      ],
+      "illum": false,
+      "metric": "ncc_balanced",
+      "cons": 0.138,
+      "viol": 0.112,
+      "effect": -0.026,
+      "positive": false
+    },
+    {
+      "pct": 90,
+      "reveal": [
+        195,
+        215
+      ],
+      "illum": true,
+      "metric": "abs_balanced",
+      "cons": -14.994,
+      "viol": -13.986,
+      "effect": 1.007,
+      "positive": true
+    },
+    {
+      "pct": 90,
+      "reveal": [
+        195,
+        215
+      ],
+      "illum": true,
+      "metric": "ncc_balanced",
+      "cons": 0.13,
+      "viol": 0.109,
+      "effect": -0.02,
+      "positive": false
+    },
+    {
+      "pct": 95,
+      "reveal": [
+        170,
+        185
+      ],
+      "illum": false,
+      "metric": "abs_balanced",
+      "cons": -26.414,
+      "viol": -38.835,
+      "effect": -12.422,
+      "positive": false
+    },
+    {
+      "pct": 95,
+      "reveal": [
+        170,
+        185
+      ],
+      "illum": false,
+      "metric": "ncc_balanced",
+      "cons": 0.274,
+      "viol": 0.299,
+      "effect": 0.026,
+      "positive": true
+    },
+    {
+      "pct": 95,
+      "reveal": [
+        170,
+        185
+      ],
+      "illum": true,
+      "metric": "abs_balanced",
+      "cons": -29.032,
+      "viol": -41.287,
+      "effect": -12.255,
+      "positive": false
+    },
+    {
+      "pct": 95,
+      "reveal": [
+        170,
+        185
+      ],
+      "illum": true,
+      "metric": "ncc_balanced",
+      "cons": 0.282,
+      "viol": 0.314,
+      "effect": 0.033,
+      "positive": true
+    },
+    {
+      "pct": 95,
+      "reveal": [
+        185,
+        205
+      ],
+      "illum": false,
+      "metric": "abs_balanced",
+      "cons": -3.348,
+      "viol": -8.953,
+      "effect": -5.605,
+      "positive": false
+    },
+    {
+      "pct": 95,
+      "reveal": [
+        185,
+        205
+      ],
+      "illum": false,
+      "metric": "ncc_balanced",
+      "cons": -0.016,
+      "viol": 0.01,
+      "effect": 0.025,
+      "positive": true
+    },
+    {
+      "pct": 95,
+      "reveal": [
+        185,
+        205
+      ],
+      "illum": true,
+      "metric": "abs_balanced",
+      "cons": -2.83,
+      "viol": -9.761,
+      "effect": -6.931,
+      "positive": false
+    },
+    {
+      "pct": 95,
+      "reveal": [
+        185,
+        205
+      ],
+      "illum": true,
+      "metric": "ncc_balanced",
+      "cons": 0.003,
+      "viol": 0.015,
+      "effect": 0.011,
+      "positive": true
+    },
+    {
+      "pct": 95,
+      "reveal": [
+        195,
+        215
+      ],
+      "illum": false,
+      "metric": "abs_balanced",
+      "cons": -7.309,
+      "viol": -10.793,
+      "effect": -3.483,
+      "positive": false
+    },
+    {
+      "pct": 95,
+      "reveal": [
+        195,
+        215
+      ],
+      "illum": false,
+      "metric": "ncc_balanced",
+      "cons": 0.032,
+      "viol": 0.039,
+      "effect": 0.007,
+      "positive": true
+    },
+    {
+      "pct": 95,
+      "reveal": [
+        195,
+        215
+      ],
+      "illum": true,
+      "metric": "abs_balanced",
+      "cons": -9.408,
+      "viol": -12.23,
+      "effect": -2.822,
+      "positive": false
+    },
+    {
+      "pct": 95,
+      "reveal": [
+        195,
+        215
+      ],
+      "illum": true,
+      "metric": "ncc_balanced",
+      "cons": 0.089,
+      "viol": 0.046,
+      "effect": -0.043,
+      "positive": false
+    }
+  ]
+}

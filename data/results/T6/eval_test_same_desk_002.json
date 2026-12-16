@@ -1,0 +1,24 @@
+{
+  "model": "data/results/T6/model_best.pt",
+  "split": "test_same_desk",
+  "runs": 1,
+  "pairs": 149,
+  "mse_normalized": {
+    "true": 0.23739575166296906,
+    "zero": 0.23639936041778634,
+    "shuffle": 0.2367030064798308,
+    "copy": 0.02876083276149144,
+    "mean": 0.3424119287955948
+  },
+  "action_rmse_deg": {
+    "dpan": 4.547536849975586,
+    "dtilt": 4.098698616027832
+  },
+  "mask_spatial_std": {
+    "h": 0.013902817852795124,
+    "w": 0.013906527310609818
+  },
+  "mask_reg": 1.4660614944261852e-08,
+  "mean_frame": "computed from training split",
+  "note": "MSE normalized [-1,1]; copy=current frame; mean=training mean target"
+}

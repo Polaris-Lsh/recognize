@@ -1,0 +1,68 @@
+{
+  "run": "A15",
+  "cover": [
+    22,
+    41
+  ],
+  "anchor_pose": [
+    8.63,
+    30.0
+  ],
+  "away_pose": [
+    20.63,
+    30.0
+  ],
+  "return_pose": [
+    8.63,
+    30.0
+  ],
+  "release_frames": 8,
+  "verification": {
+    "similarity": 0.9750580191612244,
+    "center": [
+      237,
+      79
+    ],
+    "evidence": "raw reappearance similarity; absence is not inferred from non-observation"
+  },
+  "identity_field": {
+    "min": -0.023096822202205658,
+    "q05": 0.59488245844841,
+    "q10": 0.8519184291362762,
+    "median": 0.9989191293716431,
+    "min_center": [
+      176,
+      32
+    ],
+    "patches": 266
+  },
+  "p_visible_median": 0.6670895,
+  "p_occluded_median": 0.956217,
+  "events": [
+    {
+      "step": "0",
+      "label": "REC_START",
+      "wall_time": "2026-11-10T01:58:16+08:00"
+    },
+    {
+      "step": "22",
+      "label": "COVER_START",
+      "wall_time": "2026-11-10T01:58:28+08:00"
+    },
+    {
+      "step": "22",
+      "label": "AUTO_LOOKAWAY",
+      "wall_time": "2026-11-10T01:58:28+08:00"
+    },
+    {
+      "step": "41",
+      "label": "COVER_END",
+      "wall_time": "2026-11-10T01:58:38+08:00"
+    },
+    {
+      "step": "41",
+      "label": "AUTO_RELOOK",
+      "wall_time": "2026-11-10T01:58:38+08:00"
+    }
+  ]
+}

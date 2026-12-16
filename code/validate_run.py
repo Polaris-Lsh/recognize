@@ -21,7 +21,15 @@ DATA = Path("data/experiments")
 
 
 def med(d, idxs):
-    ims = [cv2.imread(str(d / f"frames/{i:06d}.jpg")) for i in idxs]
+    # 原片可为主动采集的原生 1080p；验证仍在旧协议的工作尺寸上进行。
+    ims = []
+    for i in idxs:
+        im = cv2.imread(str(d / f"frames/{i:06d}.jpg"))
+        if im is None:
+            raise ValueError(f"缺帧或无法读取: {d / f'frames/{i:06d}.jpg'}")
+        if im.shape[:2] != (240, 320):
+            im = cv2.resize(im, (320, 240), interpolation=cv2.INTER_AREA)
+        ims.append(im)
     return np.median(np.stack(ims), axis=0).astype(np.uint8)
 
 

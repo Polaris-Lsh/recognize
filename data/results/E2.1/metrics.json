@@ -1,0 +1,34 @@
+{
+  "occlusion_frames": [
+    100,
+    169
+  ],
+  "occlusion_len": 70,
+  "gru": {
+    "before": 0.0015460688155144453,
+    "occluded": 0.0012662674998864532,
+    "after": 0.001814242103137076
+  },
+  "single_frame": {
+    "before": 0.0038743061013519764,
+    "occluded": 0.003467639908194542,
+    "after": 0.004078227560967207
+  },
+  "ema_0.5": {
+    "before": 0.0015496831620112062,
+    "occluded": 0.002510499209165573,
+    "after": 0.0016790441004559398
+  },
+  "ema_0.9": {
+    "before": 0.0032632690854370594,
+    "occluded": 0.0032210478093475103,
+    "after": 0.003462323220446706
+  },
+  "ema_0.99": {
+    "before": 0.0038083207327872515,
+    "occluded": 0.0034411405213177204,
+    "after": 0.004012665711343288
+  },
+  "reconstruction_mse": 0.6603350043296814,
+  "note": "full-rollout GRU vs single-frame z vs EMA(z); occlusion never seen in training"
+}

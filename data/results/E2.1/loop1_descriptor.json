@@ -1,0 +1,12 @@
+{
+  "sims": {
+    "e21b_consistent_004": 0.754,
+    "e21b_violation_001": 0.144,
+    "e21b_violation_002": -0.559,
+    "e21b_violation_003": -0.303
+  },
+  "cons_mean": 0.754,
+  "viol_mean": -0.239,
+  "effect": -0.993,
+  "prediction_holds": true
+}

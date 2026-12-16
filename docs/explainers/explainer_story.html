@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Claire · 定盘星与主线</title>
+<style>
+  :root{--bg:#0e1016;--panel:#171a22;--border:#2a2f3d;--accent:#00d2ff;--accent2:#ffb43c;--text:#e8ecf4;--dim:#969eb3;--green:#3ddc97;--red:#ff6b6b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:"Microsoft YaHei",system-ui,sans-serif;line-height:1.8;padding:40px 6vw 80px}
+  h1{font-size:28px;margin-bottom:6px}
+  h2{font-size:20px;margin:42px 0 12px;color:var(--accent);border-left:4px solid var(--accent);padding-left:12px}
+  .sub{color:var(--dim);margin-bottom:26px;font-size:14px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin:12px 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .quote{border-left:3px solid var(--accent2);padding:10px 16px;background:#1a1d26;color:var(--dim);margin:12px 0;font-size:14.5px}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+  th,td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+  th{background:#1c2029;color:var(--accent)}
+  .ok{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}.warn{color:var(--accent2);font-weight:700}
+  .small{font-size:12.5px;color:var(--dim)}
+  .big{font-size:19px;line-height:1.9;color:var(--text)}
+  .act{border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin:12px 0;background:var(--panel)}
+  .act .tag{display:inline-block;border-radius:8px;padding:1px 12px;font-size:12px;margin-bottom:8px;font-weight:700}
+  .a1 .tag{background:#2c2c2a;color:#f1efe8}.a2 .tag{background:#085041;color:#e1f5ee}.a3 .tag{background:#0c447c;color:#e6f1fb}
+  svg text{font-family:"Microsoft YaHei",sans-serif}
+</style>
+</head>
+<body>
+
+<h1>定盘星：我们做的到底是什么</h1>
+<div class="sub">2026-11-09 · 一个判断 + 一根主线 · 防偏航</div>
+
+<h2>一、那个判断：飞轮 vs 模型</h2>
+<div class="grid">
+  <div class="card"><b>甲：造“挖掘器”</b>（飞轮/架构）<br><span class="small">目标=一个能持续产出涌现结构的机制本身。<br>参照：发展式机器人学、主动推理/好奇心平台。<br><span class="ok">利</span>：最贴原生主张；可能挖出论文里没有的新结构；具身飞轮是独有变量。<br><span class="no">弊</span>：重、验收模糊、故事难讲、易偏航（已经历 4 次启发式弯路）。</span></div>
+  <div class="card"><b>乙：出“涌现证据”</b>（模型+能力）<br><span class="small">目标=一个模型让某结构无监督涌现，用严格测试验证。<br>参照：iSEE / PLATO / SAVi（机制+基准=论文单位）。<br><span class="ok">利</span>：任务闭合、可类比已有研究、11/10 可交付、故事清晰。<br><span class="no">弊</span>：单点突破；“全新的涌现结构”不保证。</span></div>
+</div>
+
+<h2>二、判断：这是假两难，但要排序</h2>
+<div class="quote big">
+  甲是<b>纲</b>，乙是<b>本阶段的交付</b>——而且规则只有一条：<br>
+  <b>架构的每一个构件，必须由一次涌现结果“挣”来。</b><br>
+  不是先造引擎再找乘客；是每次长出一个能力，机器就多一个部件。
+</div>
+<table>
+  <tr><th></th><th>若乙先行（推荐）</th><th>若甲先行</th></tr>
+  <tr><td>11/10 报告</td><td class="ok">可闭合：一个信念长出来的完整证据链</td><td class="no">只能讲“引擎造了一半”</td></tr>
+  <tr><td>偏航风险</td><td class="ok">低（一里程碑一验收）</td><td class="no">高（已实证：4 次弯路）</td></tr>
+  <tr><td>新结构的可能性</td><td class="warn">不保证，但惊讶/预期区分已是新实证点</td><td class="ok">上限高，但落不了地就是零</td></tr>
+  <tr><td>对甲的贡献</td><td class="ok">每张能力卡=飞轮的一个构件</td><td>可能攒出一堆没有乘客的零件</td></tr>
+</table>
+
+<h2>三、一根主线（把做过/要做/怎么讲全部串起来）</h2>
+<div class="card" style="text-align:center">
+<svg viewBox="0 0 680 150" width="100%">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#666"/></marker></defs>
+  <rect x="10" y="45" width="190" height="60" rx="10" fill="#2c2c2a" stroke="#888"/>
+  <text x="105" y="70" fill="#f1efe8" font-size="13" text-anchor="middle">会预测 ≠ 会预期</text>
+  <text x="105" y="90" fill="#b0afa8" font-size="10.5" text-anchor="middle">第一幕：知道，但不惊讶</text>
+  <path d="M200 75 L238 75" stroke="#666" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="240" y="45" width="190" height="60" rx="10" fill="#085041" stroke="#3ddc97"/>
+  <text x="335" y="70" fill="#e1f5ee" font-size="13" text-anchor="middle">长出第一个信念</text>
+  <text x="335" y="90" fill="#9fe1cb" font-size="10.5" text-anchor="middle">第二幕：东西不会凭空消失</text>
+  <path d="M430 75 L468 75" stroke="#666" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="470" y="45" width="195" height="60" rx="10" fill="#0c447c" stroke="#85B7eb"/>
+  <text x="567" y="70" fill="#e6f1fb" font-size="13" text-anchor="middle">飞轮点火</text>
+  <text x="567" y="90" fill="#b5d4f4" font-size="10.5" text-anchor="middle">第三幕：惊讶驱动她自己去看</text>
+</svg>
+</div>
+<div class="quote big">
+  主线一句话：<b>“从预测到预期——一个空白的具身视觉系统，能不能自己长出‘东西不会凭空消失’这个信念，并用自己的惊讶证明它？”</b>
+</div>
+
+<h2>四、三幕里，已有的战果各就各位</h2>
+<div class="act a1"><span class="tag">第一幕 · 已完成</span>
+  <div class="small">• 预测器只给“知道”不给“预期”（11/8：状态编码事件结局 0.79，但揭幕反应无差别）<br>
+  • SOTA 现状佐证：IntPhys 2 上前沿模型恒存≈随机，iSEE/PLATO 也承认这是硬骨头<br>
+  • 教训入库：错位动作、假遮挡、位姿噪声——方法论从废墟里立起来（预注册/对照/台账）</div>
+</div>
+<div class="act a2"><span class="tag">第二幕 · 进行中（M1 收尾）</span>
+  <div class="small">• 物体身份已涌现：重现自监督描述子，A 0.81 / C 0.73 / B 0.57（LOO，零标签）<br>
+  • 惊讶核心已验证：belief 冻结 + 揭幕失配 → B > A≈C（预注册成立）<br>
+  • 对照齐：C 排除手部动作；验证器+描述子双关卡；A≈C 定案<br>
+  • 缺最后一块：学习型证据门控（M1）→ 无标签自动发现“被挡/重现”→ 机器合龙</div>
+</div>
+<div class="act a3"><span class="tag">第三幕 · 待启</span>
+  <div class="small">• 飞轮点火：惊讶/不确定驱动转头（环2），自产遮挡课程（环3）<br>
+  • 飞轮组 vs 放养组：对照验证“自驱经验”是否加速涌现<br>
+  • 能力阶梯 L1→L6 逐级点亮；每个构件都由能力卡“挣”来</div>
+</div>
+
+<h2>五、故事怎么讲（报告骨架）</h2>
+<div class="card">
+  <div class="big">开场：我们没有造一个“被告知世界”的模型——她只有眼睛、一个会动的头，和自己的经验。<br>
+  冲突：预测做得再好也不等于理解；她“知道”笔没了，却不“惊讶”。<br>
+  转折：让世界免费出题（消失与重现），她的内部**自己长出**了“那是同一支笔”的身份表征。<br>
+  高潮：当笔真的消失，她的状态发出更大的修正——<b>惊讶诞生</b>。对照组证明这不是手部动作的把戏。<br>
+  收束：这只是第一个信念。飞轮的图纸已经画好——下一次，是她自己转头去看。</div>
+</div>
+
+<h2>六、不做什么（防偏航）</h2>
+<div class="card"><span class="small">不上语义/语言（能力卡 L4 前）· 不手拧阈值造机制（要学出来）· 不再打磨 工具（bench 冻结）· 不多线程开能力（一次一个）· 不报未预注册的数字</span></div>
+
+<div class="small" style="margin-top:28px">证据索引：docs/12 能力卡 · docs/13 实验记录 · docs/15 飞轮设计 · docs/16 归因台账 · docs/17 方向标定</div>
+</body>
+</html>

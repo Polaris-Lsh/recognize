@@ -93,14 +93,21 @@ def main() -> None:
         print(f"[E2.1] {args.condition} | {args.steps} steps | object={args.object}")
         print("[E2.1] Follow prompts: COVER / UNCOVER / MOVE OBJECT / STOP MOVING")
         for step in range(args.steps):
+            def warn(target, msg):
+                if target > 0 and target - 30 <= step < target and (target - step) % 10 == 0:
+                    print(f"\a!!! {target - step} steps until: {msg} !!!", flush=True)
+            warn(args.occlude_start, "COVER the object (hand/pen)")
+            warn(args.occlude_end, "UNCOVER (remove hand)")
+            warn(args.external_start, "MOVE the object/person")
+            warn(args.external_end, "STOP moving")
             if args.occlude_start == step:
-                print(f"[EVENT] step {step}: COVER NOW", flush=True)
+                print("\a\n========= COVER NOW! cover the object with your hand =========\n", flush=True)
             if args.occlude_end == step:
-                print(f"[EVENT] step {step}: UNCOVER NOW", flush=True)
+                print("\a\n========= UNCOVER NOW! remove your hand =========\n", flush=True)
             if args.external_start == step:
-                print(f"[EVENT] step {step}: MOVE OBJECT/PERSON NOW", flush=True)
+                print("\a\n========= MOVE OBJECT/PERSON NOW =========\n", flush=True)
             if args.external_end == step:
-                print(f"[EVENT] step {step}: STOP MOVING", flush=True)
+                print("\a\n========= STOP MOVING =========\n", flush=True)
 
             if args.motion_source == "servo":
                 target_pan = clamp(cur_pan + rng.uniform(-args.max_step, args.max_step), -40, 40)

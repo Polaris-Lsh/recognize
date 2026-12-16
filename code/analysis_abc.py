@@ -21,7 +21,7 @@ OUT = Path("data/results/E2.1")
 TRAIN_A = ["A5", "A7", "A9", "A11"]
 TEST_A = ["A1", "A2", "A4", "A6", "A8", "A10", "A12", "A13", "A14"]
 TEST_C = ["C1", "C2", "C3", "C4"]
-TEST_B = ["B3", "B4", "B6", "B10", "B11", "B12", "B13", "B14", "B15"]
+TEST_B = ["B3", "B4", "B6", "B10", "B11", "B12", "B13", "B14", "B16"]  # B15 判为无效（笔没移出），已作废
 PS = 32
 
 
@@ -55,7 +55,15 @@ def phase_windows(rows):
 
 
 def med(d, idxs):
-    ims = [cv2.imread(str(d / f"frames/{int(i):06d}.jpg")) for i in idxs]
+    # 保存保留原画；分析统一到旧 A/B/C 数据的工作尺寸，避免跨分辨率泄漏。
+    ims = []
+    for i in idxs:
+        im = cv2.imread(str(d / f"frames/{int(i):06d}.jpg"))
+        if im is None:
+            raise ValueError(f"缺帧或无法读取: {d / f'frames/{int(i):06d}.jpg'}")
+        if im.shape[:2] != (240, 320):
+            im = cv2.resize(im, (320, 240), interpolation=cv2.INTER_AREA)
+        ims.append(im)
     return np.median(np.stack(ims), axis=0).astype(np.uint8)
 
 

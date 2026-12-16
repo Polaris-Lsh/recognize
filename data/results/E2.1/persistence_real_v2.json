@@ -1,0 +1,70 @@
+{
+  "v2": {
+    "occlusion_frames": [
+      100,
+      169
+    ],
+    "occlusion_len": 70,
+    "gru": {
+      "before": 0.0015460688155144453,
+      "occluded": 0.0012662674998864532,
+      "after": 0.001814242103137076
+    },
+    "single_frame": {
+      "before": 0.0038743061013519764,
+      "occluded": 0.003467639908194542,
+      "after": 0.004078227560967207
+    },
+    "ema_0.5": {
+      "before": 0.0015496831620112062,
+      "occluded": 0.002510499209165573,
+      "after": 0.0016790441004559398
+    },
+    "ema_0.9": {
+      "before": 0.0032632690854370594,
+      "occluded": 0.0032210478093475103,
+      "after": 0.003462323220446706
+    },
+    "ema_0.99": {
+      "before": 0.0038083207327872515,
+      "occluded": 0.0034411405213177204,
+      "after": 0.004012665711343288
+    },
+    "reconstruction_mse": 0.6603350043296814,
+    "note": "full-rollout GRU vs single-frame z vs EMA(z); occlusion never seen in training"
+  },
+  "v2-gated": {
+    "occlusion_frames": [
+      100,
+      169
+    ],
+    "occlusion_len": 70,
+    "gru": {
+      "before": 6.257593486225232e-05,
+      "occluded": 0.0010043655056506395,
+      "after": 0.004088754300028086
+    },
+    "single_frame": {
+      "before": 0.0011164337629452348,
+      "occluded": 0.00403090612962842,
+      "after": 0.0005089681944809854
+    },
+    "ema_0.5": {
+      "before": 0.0007731330115348101,
+      "occluded": 0.0017912532202899456,
+      "after": 0.00019035431614611298
+    },
+    "ema_0.9": {
+      "before": 0.0010297143599018455,
+      "occluded": 0.0034551185090094805,
+      "after": 0.00041906788828782737
+    },
+    "ema_0.99": {
+      "before": 0.0011069094762206078,
+      "occluded": 0.00396982254460454,
+      "after": 0.0004991109599359334
+    },
+    "reconstruction_mse": 0.630969762802124,
+    "note": "full-rollout GRU vs single-frame z vs EMA(z); occlusion never seen in training"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "consistent": {
+    "e21b_consistent_002": {
+      "EHB_reveal_pct": 0.12222222222222225,
+      "EMA_reveal_pct": 0.6160493827160494
+    },
+    "e21b_consistent_003": {
+      "EHB_reveal_pct": 0.14962962962962964,
+      "EMA_reveal_pct": 0.4096296296296296
+    },
+    "e21b_consistent_004": {
+      "EHB_reveal_pct": 0.2864197530864197,
+      "EMA_reveal_pct": 0.5750617283950616
+    }
+  },
+  "violation": {
+    "e21b_violation_001": {
+      "EHB_reveal_pct": 0.06296296296296296,
+      "EMA_reveal_pct": 0.4735802469135803
+    },
+    "e21b_violation_002": {
+      "EHB_reveal_pct": 0.0,
+      "EMA_reveal_pct": 0.0
+    },
+    "e21b_violation_003": {
+      "EHB_reveal_pct": 0.051604938271604936,
+      "EMA_reveal_pct": 0.8814814814814813
+    }
+  },
+  "summary": {
+    "EHB_reveal_pct": {
+      "consistent": {
+        "mean": 0.186,
+        "per_run": [
+          0.122,
+          0.15,
+          0.286
+        ]
+      },
+      "violation": {
+        "mean": 0.038,
+        "per_run": [
+          0.063,
+          0.0,
+          0.052
+        ]
+      },
+      "effect": -0.148,
+      "violation_gt_consistent": false
+    },
+    "EMA_reveal_pct": {
+      "consistent": {
+        "mean": 0.534,
+        "per_run": [
+          0.616,
+          0.41,
+          0.575
+        ]
+      },
+      "violation": {
+        "mean": 0.452,
+        "per_run": [
+          0.474,
+          0.0,
+          0.881
+        ]
+      },
+      "effect": -0.082,
+      "violation_gt_consistent": false
+    },
+    "mechanism_gain": -0.066
+  }
+}

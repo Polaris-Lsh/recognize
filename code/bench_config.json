@@ -1,26 +1,213 @@
 {
+  "version": 5,
+  "default_protocol": "A",
+  "session": {
+    "place": "desk",
+    "object": "pen",
+    "note": ""
+  },
+  "camera": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "backend": "msmf",
+    "buffer_size": 1,
+    "record_fps": 10.0,
+    "jpeg_quality": 100,
+    "display_mode": "fit",
+    "allow_upscale": false
+  },
   "theme": {
-    "bg": [18, 20, 28],
-    "panel": [30, 34, 46],
-    "panel_border": [60, 68, 90],
-    "accent": [0, 210, 255],
-    "accent2": [255, 180, 60],
-    "text": [235, 238, 245],
-    "text_dim": [150, 158, 175],
-    "rec": [255, 70, 70],
-    "phase_visible": [40, 120, 200],
-    "phase_occluded": [230, 150, 40],
-    "phase_external": [200, 70, 90]
+    "bg": [15, 18, 24],
+    "panel": [28, 33, 43],
+    "panel_alt": [35, 41, 53],
+    "panel_border": [57, 66, 82],
+    "accent": [72, 196, 255],
+    "accent2": [255, 184, 77],
+    "text": [238, 242, 248],
+    "text_dim": [154, 165, 182],
+    "rec": [255, 91, 91],
+    "success": [79, 211, 154],
+    "phase_visible": [210, 130, 55],
+    "phase_occluded": [40, 150, 235],
+    "phase_external": [70, 80, 220]
   },
   "layout": {
-    "side_panel": 360,
-    "timeline_h": 72,
-    "topbar_h": 46,
-    "fullscreen": true
+    "side_panel": 340,
+    "timeline_h": 104,
+    "topbar_h": 66,
+    "fullscreen": true,
+    "window_width": 1600,
+    "window_height": 900
   },
   "control": {
     "step_deg": 2.0,
     "step_deg_big": 10.0,
-    "fps": 2.0
+    "pan_min": -40.0,
+    "pan_max": 40.0,
+    "tilt_min": -20.0,
+    "tilt_max": 30.0,
+    "lookaway_deg": 12.0,
+    "void_confirm_ms": 3000
+  },
+  "design": {
+    "title": "物体恒存与预期违反",
+    "question": "目标物被遮挡后，系统能否保持其存在预期，并在揭幕后区分一致与违反？",
+    "hypothesis": "若系统形成物体级预期，违反条件在揭幕后的内部状态反应应大于一致与手部动作对照。",
+    "independent_variable": "遮挡期间目标物是否被移走，以及手部动作是否匹配。",
+    "controlled_variables": [
+      "同一场景、目标物和机位",
+      "遮挡与揭幕的操作方式",
+      "相机采集参数和重复次数"
+    ],
+    "measures": [
+      "遮挡前参考窗口与揭幕后窗口的内部状态差异",
+      "A/C 与 B 的揭幕反应对比",
+      "数据验证器的遮挡真实性与操纵正确性"
+    ],
+    "notes": "先预注册问题和指标，再采数；失败与无效结果均保留。"
+  },
+  "protocols": {
+    "A": {
+      "name": "一致条件",
+      "group": "物体恒存",
+      "description": "遮挡期间目标物不动，揭幕后仍在原位。",
+      "target": 8,
+      "steps": [
+        {
+          "id": "setup",
+          "title": "布置场景",
+          "prompt": "将 {object} 放入画面，保持 {place} 场景稳定；准备好后确认。",
+          "events": []
+        },
+        {
+          "id": "baseline",
+          "title": "遮挡前基线",
+          "prompt": "自然静置，不要碰目标物；获得稳定基线后确认。",
+          "events": []
+        },
+        {
+          "id": "cover",
+          "title": "开始遮挡",
+          "prompt": "用手完全遮住 {object}，遮稳后确认并记录 COVER_START。",
+          "events": ["COVER_START"],
+          "actions": ["lookaway"]
+        },
+        {
+          "id": "hold",
+          "title": "保持遮挡",
+          "prompt": "保持遮挡，{object} 不要移动；准备揭幕时确认。",
+          "events": []
+        },
+        {
+          "id": "reveal",
+          "title": "揭幕",
+          "prompt": "移开手，确认 {object} 仍在原位；确认后记录 COVER_END。",
+          "events": ["COVER_END"],
+          "actions": ["relook"]
+        },
+        {
+          "id": "post",
+          "title": "揭幕后基线",
+          "prompt": "继续自然静置，然后确认并保存本轮。",
+          "events": [],
+          "save": true
+        }
+      ]
+    },
+    "B": {
+      "name": "违反条件",
+      "group": "物体恒存",
+      "description": "遮挡期间将目标物完全移出画面，揭幕后目标物缺席。",
+      "target": 8,
+      "steps": [
+        {
+          "id": "setup",
+          "title": "布置场景",
+          "prompt": "将 {object} 放入画面，保持 {place} 场景稳定；准备好后确认。",
+          "events": []
+        },
+        {
+          "id": "baseline",
+          "title": "遮挡前基线",
+          "prompt": "自然静置，不要碰目标物；获得稳定基线后确认。",
+          "events": []
+        },
+        {
+          "id": "cover",
+          "title": "开始遮挡",
+          "prompt": "用手完全遮住 {object}，遮稳后确认并记录 COVER_START。",
+          "events": ["COVER_START"],
+          "actions": ["lookaway"]
+        },
+        {
+          "id": "remove",
+          "title": "遮挡中移物",
+          "prompt": "保持遮挡，将 {object} 完全移出画面；完成后确认并记录 MOVE_START。",
+          "events": ["MOVE_START"]
+        },
+        {
+          "id": "reveal",
+          "title": "揭幕（目标缺席）",
+          "prompt": "继续遮挡片刻，再移开手；确认 {object} 已不在画面中，然后确认。",
+          "events": ["COVER_END", "MOVE_END"],
+          "actions": ["relook"]
+        },
+        {
+          "id": "post",
+          "title": "揭幕后基线",
+          "prompt": "保持目标物缺席且场景静止，然后确认并保存本轮。",
+          "events": [],
+          "save": true
+        }
+      ]
+    },
+    "C": {
+      "name": "手部动作对照",
+      "group": "物体恒存",
+      "description": "遮挡期间匹配手部动作，但目标物保持不动。",
+      "target": 8,
+      "steps": [
+        {
+          "id": "setup",
+          "title": "布置场景",
+          "prompt": "将 {object} 放入画面，保持 {place} 场景稳定；准备好后确认。",
+          "events": []
+        },
+        {
+          "id": "baseline",
+          "title": "遮挡前基线",
+          "prompt": "自然静置，不要碰目标物；获得稳定基线后确认。",
+          "events": []
+        },
+        {
+          "id": "cover",
+          "title": "开始遮挡",
+          "prompt": "用手完全遮住 {object}，遮稳后确认并记录 COVER_START。",
+          "events": ["COVER_START"],
+          "actions": ["lookaway"]
+        },
+        {
+          "id": "hand_motion",
+          "title": "匹配手部动作",
+          "prompt": "保持遮挡，手动一动但 {object} 不要移动；完成后确认并记录 MARK。",
+          "events": ["MARK"]
+        },
+        {
+          "id": "reveal",
+          "title": "揭幕",
+          "prompt": "移开手，确认 {object} 仍在原位；确认后记录 COVER_END。",
+          "events": ["COVER_END"],
+          "actions": ["relook"]
+        },
+        {
+          "id": "post",
+          "title": "揭幕后基线",
+          "prompt": "继续自然静置，然后确认并保存本轮。",
+          "events": [],
+          "save": true
+        }
+      ]
+    }
   }
 }

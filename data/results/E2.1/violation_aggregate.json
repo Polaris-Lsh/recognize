@@ -1,0 +1,80 @@
+{
+  "consistent": {
+    "e21b_consistent_002": {
+      "reveal_ratio_h": 1.2269712686538696,
+      "reveal_ratio_z": 0.8409878611564636,
+      "reveal_delta_z": -0.0006971757393330336
+    },
+    "e21b_consistent_003": {
+      "reveal_ratio_h": 0.6916201710700989,
+      "reveal_ratio_z": 0.7121416926383972,
+      "reveal_delta_z": -0.002166970632970333
+    },
+    "e21b_consistent_004": {
+      "reveal_ratio_h": 3.1384027004241943,
+      "reveal_ratio_z": 3.1717216968536377,
+      "reveal_delta_z": 0.004890938755124807
+    }
+  },
+  "violation": {
+    "e21b_violation_001": {
+      "reveal_ratio_h": 2.0996501445770264,
+      "reveal_ratio_z": 2.0047855377197266,
+      "reveal_delta_z": 0.0006265679839998484
+    },
+    "e21b_violation_002": {
+      "reveal_ratio_h": 1.7066015005111694,
+      "reveal_ratio_z": 1.0,
+      "reveal_delta_z": 0.0
+    },
+    "e21b_violation_003": {
+      "reveal_ratio_h": 0.08012231439352036,
+      "reveal_ratio_z": 0.06667023152112961,
+      "reveal_delta_z": -0.014583333395421505
+    }
+  },
+  "summary": {
+    "reveal_ratio_h": {
+      "consistent": {
+        "mean": 1.685664713382721,
+        "std": 1.0502336069230886,
+        "n": 3
+      },
+      "violation": {
+        "mean": 1.2954579864939053,
+        "std": 0.87422438235664,
+        "n": 3
+      },
+      "effect": -0.39020672688881564,
+      "violation_gt_consistent": false
+    },
+    "reveal_ratio_z": {
+      "consistent": {
+        "mean": 1.5749504168828328,
+        "std": 1.1303124123268304,
+        "n": 3
+      },
+      "violation": {
+        "mean": 1.023818589746952,
+        "std": 0.7914114938696433,
+        "n": 3
+      },
+      "effect": -0.5511318271358807,
+      "violation_gt_consistent": false
+    },
+    "reveal_delta_z": {
+      "consistent": {
+        "mean": 0.0006755974609404802,
+        "std": 0.003040493482663877,
+        "n": 3
+      },
+      "violation": {
+        "mean": -0.0046522551371405525,
+        "std": 0.007026990033137416,
+        "n": 3
+      },
+      "effect": -0.005327852598081033,
+      "violation_gt_consistent": false
+    }
+  }
+}
